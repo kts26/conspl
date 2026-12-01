@@ -147,6 +147,12 @@
   .help-links a { display: block; width: fit-content; padding: 5px 0; font-size: 0.88rem; }
   .help-links a::before { content: "→"; display: inline-block; margin-right: 6px; text-decoration: none; }
   .help-links span[aria-hidden] { display: none; }
+  /* Οδηγός και δικαιολογητικά: σκούρο μπλε, με βελάκι. «Για να μην καθυστερήσει»: «›» και ανοιχτότερο μπλε
+     (επιλογή Κώστα 1/12). Το «›» πιάνει όσο χώρο και το βελάκι, ώστε τα κείμενα να στοιχίζονται. */
+  .help-links a { color: #003476; }
+  .help-links a[data-tips-link] { color: #185fa5; }
+  .help-links a::before { width: 1.1em; text-align: center; }
+  .help-links a[data-tips-link]::before { content: "›"; }
   header h1 .home-link { color: inherit; text-decoration: none; }
   header h1 .home-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   /* Το πεδίο ΤΚ: απαλό πλαίσιο, μεγαλύτερα γράμματα, πιο σκούρο περίγραμμα. */
@@ -235,7 +241,7 @@
         <li><span class="num">2</span><span data-i18n="step2">Μεταβείτε στο e-proxeneio του προξενείου σας.</span></li>
         <li><span class="num">3</span><span data-i18n="step3">Υποβάλετε την αίτησή σας online μαζί με τα δικαιολογητικά· μετά κλείνετε ραντεβού μέσα από την αίτηση.</span></li>
       </ol>
-      <p class="help-links"><a data-docs-link href="dikaiologitika.html?lang=el" data-i18n="docsLinkShort">Δικαιολογητικά ανά αίτηση</a><span aria-hidden="true"> · </span><a data-guide-link href="odigos-e-proxeneio.html?lang=el" data-i18n="guideLinkShort">Οδηγός χρήσης e-proxeneio</a></p>
+      <p class="help-links"><a data-guide-link href="odigos-e-proxeneio.html?lang=el" data-i18n="guideLinkShort">Οδηγός χρήσης e-proxeneio</a><span aria-hidden="true"> · </span><a data-tips-link href="kathysterisi.html?lang=el" data-i18n="tipsLinkShort">Για να μην καθυστερήσει η αίτησή σας</a><span aria-hidden="true"> · </span><a data-docs-link href="dikaiologitika.html?lang=el" data-i18n="docsLinkShort">Δικαιολογητικά ανά αίτηση</a></p>
     </div>
 
     <div class="result-card" id="resultCard" aria-live="polite">
@@ -322,6 +328,7 @@ const plzOverrides = {"19273":{"choices":[{"ort":"Amt Neuhaus","bl":"Niedersachs
       homeTitle: 'Αρχική σελίδα',
       docsLinkShort: 'Δικαιολογητικά ανά αίτηση',
       guideLinkShort: 'Οδηγός χρήσης e-proxeneio',
+      tipsLinkShort: 'Για να μην καθυστερήσει η αίτησή σας',
       docsCtaTitle: 'Δείτε τα δικαιολογητικά που χρειάζεστε',
       docsCtaSub: 'Δικαιολογητικά και κόστος για κάθε αίτηση',
       guideCtaTitle: 'Πώς υποβάλλετε αίτηση στο e-proxeneio',
@@ -364,6 +371,7 @@ const plzOverrides = {"19273":{"choices":[{"ort":"Amt Neuhaus","bl":"Niedersachs
       homeTitle: 'Startseite',
       docsLinkShort: 'Unterlagen je Antrag',
       guideLinkShort: 'Anleitung zu e-proxeneio',
+      tipsLinkShort: 'Damit sich Ihr Antrag nicht verzögert',
       docsCtaTitle: 'Welche Unterlagen Sie benötigen',
       docsCtaSub: 'Unterlagen und Gebühren für jeden Antrag',
       guideCtaTitle: 'So stellen Sie einen Antrag bei e-proxeneio',
@@ -442,7 +450,7 @@ const plzOverrides = {"19273":{"choices":[{"ort":"Amt Neuhaus","bl":"Niedersachs
     let s = TEXT[lang][key];
     if (s === undefined) { console.warn('Λείπει κείμενο: ' + key); return ''; }   // a missing text must never stop the page
     if (vars) Object.keys(vars).forEach(v => { s = s.split('{' + v + '}').join(vars[v]); });
-    return s.split('e-proxeneio').join('e-\u2060proxeneio');   // never break the name after the hyphen
+    return s.split('e-proxeneio').join('e-⁠proxeneio');   // never break the name after the hyphen
   }
 
   // Consulate data in the current language (German overrides live in info.de)
@@ -731,7 +739,7 @@ const plzOverrides = {"19273":{"choices":[{"ort":"Amt Neuhaus","bl":"Niedersachs
      μαζί και το προξενείο (&c=muenchen), ώστε εκεί να εμφανιστεί το σωστό e-proxeneio. */
   function updatePageLinks() {
     const c = state.key ? '&c=' + consulateSlug(state.key) : '';
-    const pages = { 'data-guide-link': 'odigos-e-proxeneio.html', 'data-docs-link': 'dikaiologitika.html' };
+    const pages = { 'data-guide-link': 'odigos-e-proxeneio.html', 'data-docs-link': 'dikaiologitika.html', 'data-tips-link': 'kathysterisi.html' };
     Object.keys(pages).forEach(attr => {
       document.querySelectorAll('[' + attr + ']').forEach(a => {
         a.href = pages[attr] + '?lang=' + lang + (a.closest('#resultCard') ? c : '');

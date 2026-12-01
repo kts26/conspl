@@ -447,6 +447,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
 
   const GUIDE_PAGE = 'odigos-e-proxeneio.html';
   const MAP_PAGE = 'index.html';
+  const TIPS_PAGE = 'kathysterisi.html';
   const LANG_KEY = 'consulates-map-lang';   // ίδιο κλειδί με τον χάρτη και τον οδηγό
 
   /* Τα κείμενα της ίδιας της σελίδας. Το περιεχόμενο των αιτήσεων έρχεται από το αρχείο δεδομένων. */
@@ -491,6 +492,8 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       nextGuide: 'Οδηγός χρήσης e-proxeneio',
       nextOther: 'Άλλο προξενείο;',
       nextMap: 'Βρείτε το προξενείο σας',
+      nextTipsLead: 'Πριν την υποβολή:',
+      nextTips: 'Για να μην καθυστερήσει η αίτησή σας',
       printUrl: 'Η σελίδα αυτή: ',
       source: d => 'Πηγή: e-proxeneio.mfa.gr' + (d ? '. Τελευταίος έλεγχος στοιχείων: ' + d : ''),
       noData: 'Τα στοιχεία δεν φορτώθηκαν. Δοκιμάστε να ανανεώσετε τη σελίδα.'
@@ -535,6 +538,8 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       nextGuide: 'Anleitung zu e-proxeneio',
       nextOther: 'Anderes Konsulat?',
       nextMap: 'Finden Sie Ihr Konsulat',
+      nextTipsLead: 'Vor dem Einreichen:',
+      nextTips: 'Damit sich Ihr Antrag nicht verzögert',
       printUrl: 'Diese Seite: ',
       source: d => 'Quelle: e-proxeneio.mfa.gr' + (d ? '. Letzte Prüfung der Angaben: ' + d : ''),
       noData: 'Die Angaben konnten nicht geladen werden. Bitte laden Sie die Seite neu.',
@@ -591,7 +596,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
      κατηγορία, στις πράξεις του πίνακα κόστους και σε ένα προαιρετικό πεδίο
      «keywords» της αίτησης (λέξεις που γράφει ο κόσμος, π.χ. «παιδί»). */
   function norm(text) {
-    return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ').replace(/ß/g, 'ss');
+    return String(text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ').replace(/ß/g, 'ss');
   }
   function stems(query) {
     return norm(query).split(/[^a-zα-ω0-9]+/).filter(Boolean).map(word => {
@@ -861,6 +866,11 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       help.appendChild(map);
     }
     box.appendChild(help);
+    const tips = el('p', '', t().nextTipsLead + ' ');
+    const tipsLink = el('a', '', t().nextTips);
+    tipsLink.href = TIPS_PAGE + '?lang=' + state.lang + c;
+    tips.appendChild(tipsLink);
+    box.appendChild(tips);
   }
 
   function renderApp() {

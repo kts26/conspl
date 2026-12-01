@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Υπηρεσίες με βιντεοκλήση (myConsulLive) | Dienstleistungen per Videoanruf (myConsulLive)</title>
+<meta name="description" content="Ποιες προξενικές υπηρεσίες γίνονται με βιντεοκλήση μέσω του myConsulLive, χωρίς να έρθετε στο προξενείο.">
+<style>
+
+:root {
+  --green-dark:   #003476;
+  --green-mid:    #0055aa;
+  --green-light:  #e8f0f8;
+  --orange:       #e65c00;
+  --text:         #1a1a1a;
+  --text-muted:   #555;
+  --border:       #cdd5de;
+  --white:        #ffffff;
+  --page-bg:      #f2f5f8;
+  --section-gap:  2.2rem;
+  --content-width:1040px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--page-bg);
+}
+a { color: #003476; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #f2a900; outline-offset: 3px; }
+
+/* ===== HEADER και καρτέλες γλώσσας (όπως στον οδηγό) ===== */
+.doc-header-wrap { background: var(--green-dark); padding: 0 16px; }
+.doc-header { max-width: var(--content-width); margin: 0 auto; padding: 1.5rem 0; color: var(--white); text-align: center; }
+.doc-header .site-label { font-size: 0.82rem; letter-spacing: 0.04em; opacity: 0.72; margin-bottom: 0.4rem; }
+.doc-header h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.doc-header h1 span { font-weight: 400; font-size: 1.15rem; }
+.doc-header .subtitle { font-size: 0.9rem; opacity: 0.78; margin-top: 0.4rem; }
+
+.lang-tabs-wrap { background: var(--green-mid); border-bottom: 3px solid var(--green-dark); padding: 0 16px; }
+.lang-tabs { max-width: var(--content-width); margin: 0 auto; display: flex; padding: 0 1.5rem; }
+.lang-tab { flex: 0 0 auto; padding: 0.65rem 1.4rem; font-size: 0.92rem; font-weight: 600; color: rgba(255,255,255,0.72); cursor: pointer; border: none; background: transparent; transition: background 0.15s, color 0.15s; }
+.lang-tab:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.lang-tab.active { background: var(--page-bg); color: var(--green-dark); font-weight: 700; border-top: 3px solid var(--orange); margin-top: -3px; }
+
+/* ===== PAGE ===== */
+.page-wrap { max-width: var(--content-width); margin: 0 auto; padding: 0 1.5rem 3rem; }
+.lang-pane { padding-top: 1.6rem; }
+.lead { font-size: 1.02rem; }
+
+.section-header { background: var(--green-dark); color: var(--white); padding: 0.55rem 1.1rem; border-radius: 4px 4px 0 0; margin-top: var(--section-gap); }
+.section-header h2 { font-size: 1rem; font-weight: 700; scroll-margin-top: 16px; }
+.section-num { display: inline-flex; align-items: center; justify-content: center; background: var(--orange); color: #fff; width: 1.5rem; height: 1.5rem; border-radius: 50%; font-size: 0.8rem; font-weight: 700; margin-right: 0.5rem; vertical-align: middle; }
+.section-body { background: var(--white); border: 1px solid var(--border); border-top: none; border-radius: 0 0 4px 4px; padding: 1.1rem 1.5rem 1.3rem; }
+.section-body p + p, .section-body ul + p, .section-body p + ul { margin-top: 0.7rem; }
+
+/* Οι υπηρεσίες: μία ανά γραμμή, το όνομα με έντονα. */
+.svc { list-style: none; }
+.svc li { padding: 0.7rem 0 0.7rem 1.1rem; position: relative; }
+.svc li + li { border-top: 1px solid var(--border); }
+.svc li::before { content: ""; position: absolute; left: 0; top: 1.25rem; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--orange); }
+.svc strong { color: var(--green-dark); }
+.svc li:first-child { padding-top: 0.2rem; }
+.svc li:first-child::before { top: 0.75rem; }
+
+.facts { list-style: none; }
+.facts li { padding-left: 1.1rem; position: relative; }
+.facts li + li { margin-top: 0.55rem; }
+.facts li::before { content: "•"; position: absolute; left: 0.1rem; color: var(--green-dark); font-weight: 700; }
+
+.back { margin-top: var(--section-gap); padding: 14px 20px; background: #fff; border: 1px solid var(--border); border-left: 4px solid #003476; border-radius: 0 8px 8px 0; font-size: .93rem; }
+.back a { font-weight: 600; }
+
+/* Κουμπί εκτύπωσης / PDF (όπως στον οδηγό). */
+.print-btn { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 16px 12px auto; min-height: 44px; max-width: calc(100% - 32px); padding: 7px 13px; background: var(--white); border: 1.5px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--green-dark); cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.10); transition: background 0.15s; }
+.print-btn:hover { background: var(--green-light); }
+.print-btn svg { flex-shrink: 0; }
+
+.doc-footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 2px solid var(--green-dark); text-align: center; font-size: 0.78rem; color: var(--text-muted); }
+
+@media (max-width: 600px) {
+  .page-wrap { padding-left: 16px; padding-right: 16px; }
+  .section-body { padding: 16px; }
+  .lang-tabs { padding: 0; }
+  .doc-header h1 { font-size: 1.3rem; }
+  .section-body a { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+@page { margin: 1.4cm 1.2cm; }
+@media print {
+  body { background: #fff; font-size: 10.5pt; line-height: 1.45; }
+  .lang-tabs-wrap, .back, .print-btn { display: none !important; }
+  .doc-header-wrap { background: none !important; border-bottom: 2pt solid #000; padding: 0; }
+  .doc-header { color: #000 !important; padding: 0 0 0.3cm; }
+  .doc-header .site-label, .doc-header .subtitle { color: #555 !important; opacity: 1 !important; }
+  .page-wrap { padding: 0; max-width: 100%; }
+  .section-header { background: none !important; color: #000 !important; border-left: 4pt solid #003476; border-radius: 0; padding: 0.15cm 0.4cm; margin-top: 0.5cm; break-after: avoid; page-break-after: avoid; }
+  .section-num { background: none !important; color: #000 !important; border: 1.5pt solid #000; }
+  .section-body { border: none; padding: 0.2cm; }
+  .svc li { break-inside: avoid; page-break-inside: avoid; }
+  .svc li::before { background: #000; }
+  .svc strong, a { color: #000; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
+  .doc-footer { border-top: 1pt solid #000; margin-top: 0.5cm; }
+}
+</style>
+</head>
+<body>
+
+<button type="button" class="print-btn" title="Στον διάλογο εκτύπωσης επιλέξτε αποθήκευση ως PDF.">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  <span>Εκτύπωση / Αποθήκευση ως PDF</span>
+</button>
+
+<div class="doc-header-wrap">
+  <div class="doc-header">
+    <div class="site-label">myConsulLive</div>
+    <h1>Υπηρεσίες με βιντεοκλήση<br>
+    <span lang="de">Dienstleistungen per Videoanruf</span></h1>
+    <div class="subtitle">Ελληνικά Προξενεία στη Γερμανία &nbsp;·&nbsp; Griechische Konsulate in Deutschland</div>
+  </div>
+</div>
+
+<div class="lang-tabs-wrap">
+  <div class="lang-tabs" role="tablist" aria-label="Γλώσσα / Sprache">
+    <button type="button" class="lang-tab active" id="tab-el" data-lang="el" lang="el" role="tab" aria-controls="pane-el" aria-selected="true">🇬🇷 Ελληνικά</button>
+    <button type="button" class="lang-tab" id="tab-de" data-lang="de" lang="de" role="tab" aria-controls="pane-de" aria-selected="false" tabindex="-1">🇩🇪 Deutsch</button>
+  </div>
+</div>
+
+<main class="page-wrap">
+
+<!-- ===== ΕΛΛΗΝΙΚΑ ===== -->
+<div id="pane-el" class="lang-pane" lang="el" role="tabpanel" aria-labelledby="tab-el" tabindex="0">
+
+  <p class="lead">Ορισμένες υπηρεσίες παρέχονται με βιντεοκλήση μέσω του <strong>myConsulLive</strong>, χωρίς να έρθετε στο προξενείο. Αν η υπόθεσή σας είναι μία από αυτές, γλιτώνετε τη μετακίνηση.</p>
+
+  <div class="section-header"><h2 id="el-section-1" tabindex="-1"><span class="section-num">1</span>Ποιες υπηρεσίες παρέχονται με βιντεοκλήση</h2></div>
+  <div class="section-body">
+    <ul class="svc">
+      <li><strong>Πιστοποιητικό μονίμου κατοίκου εξωτερικού.</strong> Με αυτό παίρνουν αναβολή στράτευσης οι άνδρες 19–45 ετών που ζουν στο εξωτερικό. Τα δικαιολογητικά τα καταθέτετε μία φορά, όχι κάθε χρόνο.</li>
+      <li><strong>Πιστοποιητικό οικογενειακής κατάστασης ή γέννησης,</strong> από τον Δήμο όπου είστε εγγεγραμμένοι στην Ελλάδα.</li>
+      <li><strong>Βεβαίωση διαμονής.</strong> Βεβαιώνει πόσο καιρό ζείτε στο εξωτερικό, με βάση τα έγγραφα που θα δείξετε.</li>
+      <li><strong>Αντίγραφο ή απόσπασμα ληξιαρχικής πράξης,</strong> μόνο για πράξεις που έχουν καταχωριστεί στο προξενείο. Το ζητάτε για τον εαυτό σας ή για συγγενή πρώτου βαθμού (γονείς, παιδιά).</li>
+      <li><strong>Βεβαίωση εν ζωή για συνταξιούχους.</strong> Την καταθέτετε στον ασφαλιστικό σας φορέα, για να συνεχιστεί κανονικά η πληρωμή της σύνταξης.</li>
+      <!-- Εκλογικοί κατάλογοι: να διευκρινιστεί (Κώστας) αν γίνεται με βιντεοκλήση, στο apodimoi.ypes.gov.gr ή και με τους δύο τρόπους. -->
+      <li><strong>Εγγραφή στους εκλογικούς καταλόγους του εξωτερικού.</strong> Δείτε επίσης την ηλεκτρονική πλατφόρμα <a href="https://apodimoi.ypes.gov.gr/login" target="_blank" rel="noopener noreferrer">apodimoi.ypes.gov.gr ↗</a>.</li>
+      <li><strong>Άλλες αιτήσεις ή δηλώσεις προς το προξενείο.</strong></li>
+    </ul>
+  </div>
+
+  <div class="section-header"><h2 id="el-section-2" tabindex="-1"><span class="section-num">2</span>myConsulLive και e-proxeneio</h2></div>
+  <div class="section-body">
+    <p>Το myConsulLive είναι ξεχωριστή εφαρμογή από το e-proxeneio, με δικά του ραντεβού.</p>
+    <p>Σε ορισμένες υποθέσεις όμως, όπως στις στρατολογικές, η αίτηση που υποβάλλετε στο e-proxeneio μπορεί να ολοκληρωθεί με βιντεοκλήση μέσω του myConsulLive. Αν η υπόθεσή σας είναι τέτοια, <strong>ζητήστε το</strong>.</p>
+  </div>
+
+  <div class="section-header"><h2 id="el-section-3" tabindex="-1"><span class="section-num">3</span>Πώς κλείνετε ραντεβού</h2></div>
+  <div class="section-body">
+    <ul class="facts">
+      <li>Το ραντεβού κλείνεται στην <a href="https://www.gsis.gr/polites-epiheiriseis/stoiheia-politon-kai-ex-apostaseos-exypiretisi/myConsulLive" target="_blank" rel="noopener noreferrer">εφαρμογή myConsulLive ↗</a>.</li>
+      <li>Για την κράτηση χρειάζεστε: ονοματεπώνυμο, πατρώνυμο, μητρώνυμο, email, τηλέφωνο, διεύθυνση κατοικίας στο εξωτερικό, ημερομηνία και τόπο γέννησης, και αριθμό διαβατηρίου ή ταυτότητας.</li>
+      <li>Το ραντεβού μπορεί να το κλείσει και άλλος για εσάς, αλλά <strong>στη βιντεοκλήση πρέπει να είστε εσείς</strong>, με την ταυτότητα ή το διαβατήριό σας.</li>
+    </ul>
+  </div>
+
+  <p class="back"><a data-back href="kathysterisi.html?lang=el">← Για να μην καθυστερήσει η αίτησή σας</a></p>
+
+</div><!-- end pane-el -->
+
+<!-- ===== DEUTSCH ===== -->
+<div id="pane-de" class="lang-pane" lang="de" role="tabpanel" aria-labelledby="tab-de" tabindex="0" hidden>
+
+  <p class="lead">Einige Dienstleistungen werden per Videoanruf über <strong>myConsulLive</strong> erledigt, ohne dass Sie ins Konsulat kommen müssen. Wenn Ihr Anliegen dazugehört, sparen Sie sich den Weg.</p>
+
+  <div class="section-header"><h2 id="de-section-1" tabindex="-1"><span class="section-num">1</span>Welche Dienstleistungen per Videoanruf möglich sind</h2></div>
+  <div class="section-body">
+    <ul class="svc">
+      <li><strong>Bescheinigung über den ständigen Wohnsitz im Ausland.</strong> Damit erhalten Männer zwischen 19 und 45 Jahren, die im Ausland leben, eine Zurückstellung vom Wehrdienst. Die Unterlagen reichen Sie einmal ein, nicht jedes Jahr.</li>
+      <li><strong>Familienstands- oder Geburtsbescheinigung,</strong> ausgestellt von der Gemeinde in Griechenland, in der Sie eingetragen sind.</li>
+      <li><strong>Aufenthaltsbescheinigung.</strong> Sie bestätigt, wie lange Sie im Ausland leben, anhand der Dokumente, die Sie vorlegen.</li>
+      <li><strong>Abschrift oder Auszug einer Personenstandsurkunde,</strong> nur für Urkunden, die beim Konsulat eingetragen wurden. Sie können sie für sich selbst oder für Verwandte ersten Grades (Eltern, Kinder) beantragen.</li>
+      <li><strong>Lebensbescheinigung für Rentner.</strong> Sie reichen sie bei Ihrem Rentenversicherungsträger ein, damit Ihre Rente weiter regelmäßig gezahlt wird.</li>
+      <li><strong>Eintragung in das Wählerverzeichnis für Griechen im Ausland.</strong> Siehe auch die Online-Plattform <a href="https://apodimoi.ypes.gov.gr/login" target="_blank" rel="noopener noreferrer">apodimoi.ypes.gov.gr ↗</a>.</li>
+      <li><strong>Sonstige Anträge oder Erklärungen an das Konsulat.</strong></li>
+    </ul>
+  </div>
+
+  <div class="section-header"><h2 id="de-section-2" tabindex="-1"><span class="section-num">2</span>myConsulLive und e-proxeneio</h2></div>
+  <div class="section-body">
+    <p>myConsulLive ist eine von e-proxeneio getrennte Anwendung mit eigenen Terminen.</p>
+    <p>In einigen Fällen, etwa bei Wehrdienstangelegenheiten, kann ein bei e-proxeneio gestellter Antrag jedoch per Videoanruf über myConsulLive abgeschlossen werden. Wenn das auf Ihr Anliegen zutrifft, <strong>fragen Sie danach</strong>.</p>
+  </div>
+
+  <div class="section-header"><h2 id="de-section-3" tabindex="-1"><span class="section-num">3</span>So buchen Sie einen Termin</h2></div>
+  <div class="section-body">
+    <ul class="facts">
+      <li>Der Termin wird in der <a href="https://www.gsis.gr/polites-epiheiriseis/stoiheia-politon-kai-ex-apostaseos-exypiretisi/myConsulLive" target="_blank" rel="noopener noreferrer">Anwendung myConsulLive (auf Griechisch) ↗</a> gebucht.</li>
+      <li>Für die Buchung benötigen Sie: Vor- und Nachnamen, Vornamen des Vaters und der Mutter, E-Mail-Adresse, Telefonnummer, Wohnadresse im Ausland, Geburtsdatum und -ort sowie die Nummer Ihres Reisepasses oder Personalausweises.</li>
+      <li>Den Termin kann auch eine andere Person für Sie buchen, aber <strong>beim Videoanruf müssen Sie selbst teilnehmen</strong>, mit Ihrem Personalausweis oder Reisepass.</li>
+    </ul>
+  </div>
+
+  <p class="back"><a data-back href="kathysterisi.html?lang=de">← Damit sich Ihr Antrag nicht verzögert</a></p>
+
+</div><!-- end pane-de -->
+
+<footer class="doc-footer">
+  <p>Ελληνική Πρεσβεία Βερολίνου — Προξενικό Τμήμα &nbsp;|&nbsp; Griechische Botschaft Berlin — Konsularabteilung</p>
+</footer>
+
+</main>
+
+<script>
+/* Γλώσσα: όπως στις άλλες σελίδες (?lang=, αλλιώς η τελευταία επιλογή, αλλιώς ελληνικά).
+   Αν ο πολίτης ήρθε με γνωστό προξενείο (?c=muenchen), ο σύνδεσμος επιστροφής το κρατά. */
+(function () {
+  'use strict';
+  const LANG_KEY = 'consulates-map-lang';
+  const tabs = Array.from(document.querySelectorAll('.lang-tab'));
+  const panes = Array.from(document.querySelectorAll('.lang-pane'));
+  const printButton = document.querySelector('.print-btn');
+  const PRINT = {
+    el: { label: 'Εκτύπωση / Αποθήκευση ως PDF', hint: 'Στον διάλογο εκτύπωσης επιλέξτε αποθήκευση ως PDF. Για καθαρότερο αποτέλεσμα απενεργοποιήστε κεφαλίδες και υποσέλιδα.' },
+    de: { label: 'Drucken / Als PDF speichern', hint: 'Wählen Sie im Druckdialog „Als PDF speichern“. Deaktivieren Sie für eine übersichtliche Ausgabe Kopf- und Fußzeilen.' }
+  };
+  printButton.addEventListener('click', () => window.print());
+
+  function setLanguage(value, focusTab) {
+    const lang = value === 'de' ? 'de' : 'el';
+    document.documentElement.lang = lang;
+    panes.forEach(pane => {
+      const active = pane.id === 'pane-' + lang;
+      pane.classList.toggle('active', active);
+      pane.hidden = !active;
+    });
+    tabs.forEach(tab => {
+      const active = tab.dataset.lang === lang;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focusTab) tab.focus();
+    });
+    printButton.querySelector('span').textContent = PRINT[lang].label;
+    printButton.title = PRINT[lang].hint;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (_) { /* file/private mode */ }
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+    } catch (_) { /* file: URLs */ }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => setLanguage(tab.dataset.lang, false));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') next = tabs[1 - index];
+      if (event.key === 'Home') next = tabs[0];
+      if (event.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { event.preventDefault(); setLanguage(next.dataset.lang, true); }
+    });
+  });
+
+  try {
+    const slug = new URLSearchParams(location.search).get('c');
+    if (slug && /^[a-z-]+$/.test(slug)) {
+      document.querySelectorAll('a[data-back]').forEach(a => { a.href += '&c=' + slug; });
+    }
+  } catch (_) { /* χωρίς προξενείο */ }
+
+  let initial = new URLSearchParams(location.search).get('lang');
+  if (!['el', 'de'].includes(initial)) {
+    try { initial = localStorage.getItem(LANG_KEY); } catch (_) { /* offline */ }
+  }
+  setLanguage(initial, false);
+})();
+</script>
+</body>
+</html>

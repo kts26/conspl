@@ -465,7 +465,7 @@ hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 1.3
     <p>Αφού κάνετε την είσοδο, συνεχίζετε τη συμπλήρωση της αίτησης μέχρι και την υποβολή της.</p>
     <div class="warning-box">
       <div class="w-label">⚠ Προσοχή</div>
-      <p>Συμπληρώνετε τα στοιχεία σας με <strong>κεφαλαία ελληνικά γράμματα</strong>, ακριβώς όπως είναι γραμμένα στην ταυτότητα ή στο διαβατήριό σας.</p>
+      <p><strong>Στις αιτήσεις διαβατηρίου</strong> συμπληρώνετε τα στοιχεία σας υποχρεωτικά <strong>με ελληνικούς χαρακτήρες</strong>, ακριβώς όπως είναι γραμμένα στην ταυτότητα ή στο διαβατήριό σας.</p>
     </div>
     <div class="screenshot-wrap full"><img class="screenshot" data-shot="04" width="1200" height="654" alt="Φόρμα συμπλήρωσης στοιχείων"><div class="screenshot-caption">Συμπλήρωση των στοιχείων σας</div></div>
 
@@ -580,7 +580,7 @@ hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 1.3
     <p>Nach der Anmeldung füllen Sie den Antrag weiter aus, bis Sie ihn einreichen können.</p>
     <div class="warning-box">
       <div class="w-label">⚠ Wichtig</div>
-      <p>Tragen Sie Ihre Angaben in <strong>griechischen Großbuchstaben</strong> ein, genau so, wie sie in Ihrem griechischen Personalausweis oder Reisepass stehen.</p>
+      <p><strong>Bei Anträgen auf einen Reisepass</strong> tragen Sie Ihre Angaben zwingend <strong>in griechischen Buchstaben</strong> ein, genau so, wie sie in Ihrem griechischen Personalausweis oder Reisepass stehen.</p>
     </div>
     <div class="screenshot-wrap full"><img class="screenshot" data-shot="04" width="1400" height="763" alt="Formular zur Eingabe der Angaben"><div class="screenshot-caption">Eingabe Ihrer Angaben</div></div>
 
@@ -932,8 +932,8 @@ const SHOTS_DE = {
 (function () {
   'use strict';
   const TEXT = {
-    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε το προξενείο σας και μεταβείτε στο e-proxeneio του', other: 'Άλλο προξενείο;', map: 'Βρείτε το προξενείο σας' },
-    de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat' }
+    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε το προξενείο σας και μεταβείτε στο e-proxeneio του', other: 'Άλλο προξενείο;', map: 'Βρείτε το προξενείο σας', tipsLead: 'Πριν την υποβολή:', tips: 'Για να μην καθυστερήσει η αίτησή σας' },
+    de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat', tipsLead: 'Vor dem Einreichen:', tips: 'Damit sich Ihr Antrag nicht verzögert' }
   };
   let key = null;
   try {
@@ -972,6 +972,8 @@ const SHOTS_DE = {
       button.href = 'index.html?lang=' + lang;
       add(button, 'strong', w.find);
     }
+    const tips = add(box, 'p', w.tipsLead + ' ');
+    add(tips, 'a', w.tips).href = 'kathysterisi.html?lang=' + lang + (key ? '&c=' + consulateSlug(key) : '');
     box.hidden = false;
   });
 })();

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Για να μην καθυστερήσει η αίτησή σας | Damit sich Ihr Antrag nicht verzögert</title>
+<meta name="description" content="Συχνά σημεία που στέλνουν την αίτηση στο e-proxeneio πίσω για διόρθωση ή συμπλήρωση, και πώς να τα αποφύγετε.">
+<style>
+
+:root {
+  --green-dark:   #003476;
+  --green-mid:    #0055aa;
+  --green-light:  #e8f0f8;
+  --blue-soft:    #e8f0f8;
+  --orange:       #e65c00;
+  --orange-bg:    #fff4ec;
+  --text:         #1a1a1a;
+  --text-muted:   #555;
+  --border:       #cdd5de;
+  --white:        #ffffff;
+  --page-bg:      #f2f5f8;
+  --section-gap:  2.2rem;
+  --content-width:1040px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--page-bg);
+}
+a { color: #003476; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #f2a900; outline-offset: 3px; }
+
+/* ===== HEADER (όπως στον οδηγό) ===== */
+.doc-header-wrap { background: var(--green-dark); padding: 0 16px; }
+.doc-header { max-width: var(--content-width); margin: 0 auto; padding: 1.5rem 0; color: var(--white); text-align: center; }
+.doc-header .site-label { font-size: 0.82rem; letter-spacing: 0.04em; opacity: 0.72; margin-bottom: 0.4rem; }
+.doc-header h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.doc-header h1 span { font-weight: 400; font-size: 1.15rem; }
+.doc-header .subtitle { font-size: 0.9rem; opacity: 0.78; margin-top: 0.4rem; }
+
+/* ===== LANG TABS (όπως στον οδηγό) ===== */
+.lang-tabs-wrap { background: var(--green-mid); border-bottom: 3px solid var(--green-dark); padding: 0 16px; }
+.lang-tabs { max-width: var(--content-width); margin: 0 auto; display: flex; padding: 0 1.5rem; }
+.lang-tab { flex: 0 0 auto; padding: 0.65rem 1.4rem; font-size: 0.92rem; font-weight: 600; color: rgba(255,255,255,0.72); cursor: pointer; border: none; background: transparent; transition: background 0.15s, color 0.15s; }
+.lang-tab:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.lang-tab.active { background: var(--page-bg); color: var(--green-dark); font-weight: 700; border-top: 3px solid var(--orange); margin-top: -3px; }
+
+/* ===== PAGE ===== */
+.page-wrap { max-width: var(--content-width); margin: 0 auto; padding: 0 1.5rem 3rem; }
+.lang-pane { padding-top: 1.6rem; }
+.lead { font-size: 1.02rem; }
+
+.section-header { background: var(--green-dark); color: var(--white); padding: 0.55rem 1.1rem; border-radius: 4px 4px 0 0; margin-top: var(--section-gap); }
+.section-header h2 { font-size: 1rem; font-weight: 700; scroll-margin-top: 16px; }
+.section-num { display: inline-flex; align-items: center; justify-content: center; background: var(--orange); color: #fff; width: 1.5rem; height: 1.5rem; border-radius: 50%; font-size: 0.8rem; font-weight: 700; margin-right: 0.5rem; vertical-align: middle; }
+.section-body { background: var(--white); border: 1px solid var(--border); border-top: none; border-radius: 0 0 4px 4px; padding: 0.4rem 1.5rem; }
+
+/* Κάθε θέμα: τίτλος πάνω, εξήγηση κάτω, σύνδεσμοι με βελάκι. */
+.tip { padding: 1.1rem 0; }
+.tip + .tip { border-top: 1px solid var(--border); }
+.tip h3 { font-size: 1.05rem; color: var(--green-dark); line-height: 1.4; margin-bottom: 0.35rem; }
+.tip p + p { margin-top: 0.55rem; }
+.tip-links a { display: block; width: fit-content; padding: 3px 0; font-weight: 600; }
+.tip-links a::before { content: "→"; display: inline-block; margin-right: 6px; text-decoration: none; }
+.tip-links .alt { font-weight: 400; }
+/* Για ποιον ισχύει το θέμα: πορτοκαλί = μία κατηγορία, μπλε = όλες. Το κείμενο το λέει πάντα. */
+.scope { display: inline-block; margin-bottom: 0.35rem; padding: 0.05rem 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.01em; border: 1.5px solid; }
+.scope-cat { color: #a84300; background: #fff4ec; border-color: #e65c00; }
+.scope-all { color: #003476; background: #e8f0f8; border-color: #4a80b8; }
+/* Η φράση-κλειδί, σαν μαρκαδόρος. */
+.key { background: linear-gradient(transparent 55%, #ffd2ad 55%); padding: 0 2px; }
+
+.screenshot-wrap { margin: 0.8rem 0 0.2rem; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: #fff; max-width: 560px; }
+.screenshot { display: block; width: 100%; height: auto; }
+.screenshot-caption { background: var(--green-light); border-top: 1px solid var(--border); padding: 0.35rem 0.75rem; font-size: 0.78rem; color: var(--text-muted); }
+
+/* Επόμενο βήμα (όπως στον οδηγό). */
+.next-step { margin-top: var(--section-gap); padding: 14px 20px; background: #fff; border: 1px solid var(--border); border-left: 4px solid #003476; border-radius: 0 8px 8px 0; font-size: .93rem; }
+.next-step p + p, .next-step p + a, .next-step a + p { margin-top: 8px; }
+.next-eprox { display: inline-flex; flex-direction: column; padding: 10px 18px; background: #003476; color: #fff; border-radius: 6px; text-decoration: none; transition: background .15s; }
+.next-eprox:hover { background: #0055aa; }
+.next-eprox strong { font-size: 1rem; }
+.next-eprox small { font-size: .82rem; opacity: .9; }
+
+/* Κουμπί εκτύπωσης / PDF (όπως στον οδηγό). */
+.print-btn { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 16px 12px auto; min-height: 44px; max-width: calc(100% - 32px); padding: 7px 13px; background: var(--white); border: 1.5px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--green-dark); cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.10); transition: background 0.15s; }
+.print-btn:hover { background: var(--green-light); }
+.print-btn svg { flex-shrink: 0; }
+/* Περιεχόμενα (όπως στον οδηγό). */
+.guide-toc { margin-top: 1rem; background: #e8f0f8; border: 1px solid #cdd5de; border-radius: 8px; padding: 16px 20px; font-size: 0.95rem; }
+.guide-toc ol { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 8px 0 0 20px; }
+.guide-toc a { display: inline-block; padding: 4px 0; }
+
+.doc-footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 2px solid var(--green-dark); text-align: center; font-size: 0.78rem; color: var(--text-muted); }
+
+@media (max-width: 600px) {
+  .page-wrap { padding-left: 16px; padding-right: 16px; }
+  .section-body { padding: 0.2rem 16px; }
+  .lang-tabs { padding: 0; }
+  .doc-header h1 { font-size: 1.3rem; }
+  .next-eprox { display: flex; }
+  .tip a { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+@page { margin: 1.4cm 1.2cm; }
+@media print {
+  body { background: #fff; font-size: 10.5pt; line-height: 1.45; }
+  .lang-tabs-wrap, .next-step, .print-btn, .guide-toc { display: none !important; }
+  .doc-header-wrap { background: none !important; border-bottom: 2pt solid #000; padding: 0; }
+  .doc-header { color: #000 !important; padding: 0 0 0.3cm; }
+  .doc-header .site-label, .doc-header .subtitle { color: #555 !important; opacity: 1 !important; }
+  .page-wrap { padding: 0; max-width: 100%; }
+  .section-header { background: none !important; color: #000 !important; border-left: 4pt solid #003476; border-radius: 0; padding: 0.15cm 0.4cm; margin-top: 0.5cm; break-after: avoid; page-break-after: avoid; }
+  .section-num { background: none !important; color: #000 !important; border: 1.5pt solid #000; }
+  .section-body { border: none; padding: 0 0.2cm; }
+  .tip { break-inside: avoid; page-break-inside: avoid; padding: 0.25cm 0; }
+  .tip h3 { color: #000; }
+  .scope { color: #000 !important; background: none !important; border-color: #000 !important; }
+  .key { background: none; text-decoration: underline; text-decoration-thickness: 1.5pt; }
+  .screenshot-wrap { max-width: 9cm; }
+  a { color: #000; }
+  .tip-links a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 0.85em; word-break: break-all; }
+  .doc-footer { border-top: 1pt solid #000; margin-top: 0.5cm; }
+}
+</style>
+</head>
+<body>
+
+<button type="button" class="print-btn" title="Στον διάλογο εκτύπωσης επιλέξτε αποθήκευση ως PDF.">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  <span>Εκτύπωση / Αποθήκευση ως PDF</span>
+</button>
+
+<div class="doc-header-wrap">
+  <div class="doc-header">
+    <div class="site-label">e-proxeneio.mfa.gr/ypex</div>
+    <h1>Για να μην καθυστερήσει η αίτησή σας<br>
+    <span lang="de">Damit sich Ihr Antrag nicht verzögert</span></h1>
+    <div class="subtitle">Ελληνικά Προξενεία στη Γερμανία &nbsp;·&nbsp; Griechische Konsulate in Deutschland</div>
+  </div>
+</div>
+
+<div class="lang-tabs-wrap">
+  <div class="lang-tabs" role="tablist" aria-label="Γλώσσα / Sprache">
+    <button type="button" class="lang-tab active" id="tab-el" data-lang="el" lang="el" role="tab" aria-controls="pane-el" aria-selected="true">🇬🇷 Ελληνικά</button>
+    <button type="button" class="lang-tab" id="tab-de" data-lang="de" lang="de" role="tab" aria-controls="pane-de" aria-selected="false" tabindex="-1">🇩🇪 Deutsch</button>
+  </div>
+</div>
+
+<main class="page-wrap">
+
+<!-- ===== ΕΛΛΗΝΙΚΑ ===== -->
+<div id="pane-el" class="lang-pane" lang="el" role="tabpanel" aria-labelledby="tab-el" tabindex="0">
+
+  <p class="lead">Συχνά μια αίτηση επιστρέφει για διόρθωση ή συμπλήρωση, επειδή κάποια σημεία της δεν είναι προφανή. Ελέγξτε τα παρακάτω πριν την υποβάλετε.</p>
+  <nav class="guide-toc" aria-label="Περιεχόμενα"><strong>Περιεχόμενα</strong><ol><li><a href="#el-section-1">Πριν ξεκινήσετε</a></li><li><a href="#el-section-2">Κατά τη συμπλήρωση</a></li><li><a href="#el-section-3">Μετά την υποβολή</a></li></ol></nav>
+
+  <div class="section-header"><h2 id="el-section-1" tabindex="-1"><span class="section-num">1</span>Πριν ξεκινήσετε</h2></div>
+  <div class="section-body">
+
+    <div class="tip">
+      <h3>Μήπως η υπόθεσή σας εξυπηρετείται με βιντεοκλήση;</h3>
+      <p>Ορισμένες υπηρεσίες παρέχονται με βιντεοκλήση μέσω του <strong>myConsulLive</strong>, χωρίς να έρθετε στο προξενείο. Δείτε αν η δική σας είναι μία από αυτές:</p>
+      <p class="tip-links"><a href="myconsullive.html?lang=el">Υπηρεσίες με βιντεοκλήση (myConsulLive)</a></p>
+    </div>
+
+    <div class="tip">
+      <h3>Υποβάλετε στο σωστό προξενείο</h3>
+      <p>Η αίτηση υποβάλλεται στο προξενείο της περιοχής όπου μένετε. Βρείτε το δικό σας με τον ταχυδρομικό σας κώδικα:</p>
+      <p class="tip-links"><a href="index.html?lang=el">Βρείτε το προξενείο σας</a></p>
+    </div>
+
+    <div class="tip">
+      <h3>Διαλέξτε τη σωστή αίτηση</h3>
+      <p>Μια αίτηση σε λάθος κατηγορία πρέπει πρώτα να βρει τον αρμόδιο υπάλληλο, ή ακυρώνεται και την υποβάλλετε από την αρχή. Αν δεν ξέρετε ποια αίτηση σας αφορά, κοιτάξτε στη σελίδα με τα δικαιολογητικά: εκεί θα βρείτε <strong>όλες τις αιτήσεις του e-proxeneio</strong> με τα δικαιολογητικά τους, και αναζήτηση με λέξεις.</p>
+      <p class="tip-links"><a href="dikaiologitika.html?lang=el">Δικαιολογητικά ανά αίτηση</a></p>
+    </div>
+
+    <div class="tip">
+      <h3>Η πράξη σας δεν ταιριάζει πουθενά;</h3>
+      <p>Πριν διαλέξετε «Λοιπές προξενικές πράξεις» ή «Λοιπές συμβολαιογραφικές πράξεις», κοιτάξτε στη <a href="dikaiologitika.html?lang=el">σελίδα με τα δικαιολογητικά</a> αν η πράξη σας υπάρχει ως ξεχωριστή αίτηση. Εκεί θα βρείτε όλες τις αιτήσεις του e-proxeneio.</p>
+      <p>Αν δεν υπάρχει, πηγαίνετε στις <a href="dikaiologitika.html?lang=el#RT47">Λοιπές προξενικές πράξεις</a> ή στις <a href="dikaiologitika.html?lang=el#RT46">Λοιπές συμβολαιογραφικές πράξεις</a> και βρείτε στη λίστα των πράξεων που παρατίθενται εκεί το αίτημά σας. <strong>Αντιγράψτε την πράξη από τη λίστα και επικολλήστε την</strong> στο πεδίο <strong>«Σχόλια πολίτη»</strong> (ενότητα «Παρατηρήσεις») της αίτησής σας, ή <strong>περιγράψτε εκεί τι χρειάζεστε</strong>. Μπορείτε να το γράψετε και σε ένα έγγραφο που επισυνάπτετε.</p>
+      <div class="screenshot-wrap"><img class="screenshot" src="img/kathysterisi/sxolia-politi.webp" width="1063" height="553" alt="Η ενότητα Παρατηρήσεις της αίτησης, με το πεδίο Σχόλια πολίτη"><div class="screenshot-caption">Το πεδίο «Σχόλια πολίτη», στην ενότητα «Παρατηρήσεις» της αίτησης</div></div>
+      <p>Αν δεν γίνει αυτή η διαδικασία, ο υπάλληλος θα πρέπει πρώτα να επικοινωνήσει μαζί σας, πριν η αίτησή σας προχωρήσει στο επόμενο στάδιο, και έτσι η αίτηση καθυστερεί.</p>
+    </div>
+
+  </div>
+
+  <div class="section-header"><h2 id="el-section-2" tabindex="-1"><span class="section-num">2</span>Κατά τη συμπλήρωση</h2></div>
+  <div class="section-body">
+
+    <div class="tip">
+      <p class="scope scope-cat">Για τα διαβατήρια</p>
+      <h3>Ονόματα με ελληνικούς χαρακτήρες</h3>
+      <p>Στις αιτήσεις διαβατηρίου τα ονόματα γράφονται <strong>υποχρεωτικά με ελληνικούς χαρακτήρες</strong>, όπως στα ελληνικά σας έγγραφα. Με λατινικούς χαρακτήρες δημιουργούνται προβλήματα τόσο στην έκδοση όσο και στην παραλαβή του διαβατηρίου.</p>
+    </div>
+
+    <div class="tip">
+      <p class="scope scope-all">Για όλες τις αιτήσεις</p>
+      <h3>Αποδεικτικό κατοικίας</h3>
+      <p>Επισυνάψτε ένα έγγραφο που δείχνει ότι μένετε στην περιοχή του προξενείου όπου υποβάλλετε την αίτηση. Μπορεί να είναι η βεβαίωση δήλωσης κατοικίας (Anmeldung / Meldebescheinigung), ένα έγγραφο τράπεζας ή δημόσιας υπηρεσίας, ή ένας λογαριασμός νερού, ρεύματος ή αερίου. Ζητείται κυρίως στα διαβατήρια.</p>
+    </div>
+
+    <div class="tip">
+      <p class="scope scope-cat">Για τα πληρεξούσια</p>
+      <h3>Περισσότεροι από ένας εντολείς</h3>
+      <p>Η αίτηση στο e-proxeneio έχει χώρο για τα στοιχεία ενός μόνο εντολέα. Αν οι εντολείς είναι περισσότεροι, <strong>κάθε εντολέας</strong> συμπληρώνει τη δική του φόρμα με τα στοιχεία του και των εντολοδόχων, και την επισυνάπτετε στην αίτηση. Μην ξεχάσετε να επισυνάψετε και το <strong>σχέδιο του πληρεξουσίου</strong>.</p>
+      <p class="tip-links"><a href="files/plirexousio-stoixeia-entolea.docx" download>Φόρμα στοιχείων εντολέα (Word)</a><a href="files/plirexousio-stoixeia-entolea.pdf" target="_blank" rel="noopener">Φόρμα στοιχείων εντολέα (PDF)</a></p>
+    </div>
+
+    <div class="tip">
+      <p class="scope scope-all">Για όλες τις αιτήσεις</p>
+      <h3>Επισυνάψτε όσο περισσότερα δικαιολογητικά μπορείτε</h3>
+      <p>Για να υποβληθεί η αίτηση, αρκούν τα δικαιολογητικά με την ετικέτα «Με την αίτηση». Όλα τα υπόλοιπα δικαιολογητικά της αίτησης όμως <strong class="key">χρειάζονται στο ραντεβού</strong>. Όσο περισσότερα επισυνάψετε από την αρχή, τόσο καλύτερος γίνεται ο έλεγχος της αίτησης, και δεν θα βρεθείτε στο ραντεβού χωρίς κάποιο έγγραφο, ή με λάθος ή ελλιπές έγγραφο.</p>
+      <p class="tip-links"><a href="dikaiologitika.html?lang=el">Δικαιολογητικά ανά αίτηση</a></p>
+    </div>
+
+  </div>
+
+  <div class="section-header"><h2 id="el-section-3" tabindex="-1"><span class="section-num">3</span>Μετά την υποβολή</h2></div>
+  <div class="section-body">
+
+    <div class="tip">
+      <h3>Ελέγχετε συχνά την αίτησή σας</h3>
+      <p>Τα ειδοποιητήρια email μπορεί να καθυστερήσουν ή να καταλήξουν στα ανεπιθύμητα (spam). Μπαίνετε τακτικά στον λογαριασμό σας, <strong>με τον ίδιο τρόπο εισόδου</strong>, και ελέγχετε το «Ιστορικό αίτησης» και τα «Μηνύματα».</p>
+      <p class="tip-links"><a href="odigos-e-proxeneio.html?lang=el#el-section-1">Οδηγός χρήσης e-proxeneio, ενότητα 1</a></p>
+    </div>
+
+  </div>
+
+  <div class="next-step" data-next-step hidden></div>
+
+</div><!-- end pane-el -->
+
+<!-- ===== DEUTSCH ===== -->
+<div id="pane-de" class="lang-pane" lang="de" role="tabpanel" aria-labelledby="tab-de" tabindex="0" hidden>
+
+  <p class="lead">Häufig wird ein Antrag zur Korrektur oder Ergänzung zurückgegeben, weil einige Punkte nicht offensichtlich sind. Prüfen Sie die folgenden Punkte, bevor Sie ihn einreichen.</p>
+  <nav class="guide-toc" aria-label="Inhalt"><strong>Inhalt</strong><ol><li><a href="#de-section-1">Bevor Sie beginnen</a></li><li><a href="#de-section-2">Beim Ausfüllen</a></li><li><a href="#de-section-3">Nach dem Einreichen</a></li></ol></nav>
+
+  <div class="section-header"><h2 id="de-section-1" tabindex="-1"><span class="section-num">1</span>Bevor Sie beginnen</h2></div>
+  <div class="section-body">
+
+    <div class="tip">
+      <h3>Lässt sich Ihr Anliegen per Videoanruf erledigen?</h3>
+      <p>Einige Dienstleistungen werden per Videoanruf über <strong>myConsulLive</strong> erledigt, ohne dass Sie ins Konsulat kommen müssen. Prüfen Sie, ob Ihr Anliegen dazugehört:</p>
+      <p class="tip-links"><a href="myconsullive.html?lang=de">Dienstleistungen per Videoanruf (myConsulLive)</a></p>
+    </div>
+
+    <div class="tip">
+      <h3>Beim richtigen Konsulat einreichen</h3>
+      <p>Der Antrag wird bei dem Konsulat eingereicht, in dessen Bezirk Sie wohnen. Finden Sie Ihr Konsulat über Ihre Postleitzahl:</p>
+      <p class="tip-links"><a href="index.html?lang=de">Finden Sie Ihr Konsulat</a></p>
+    </div>
+
+    <div class="tip">
+      <h3>Den richtigen Antrag wählen</h3>
+      <p>Ein Antrag in der falschen Kategorie muss erst an die zuständige Stelle weitergeleitet werden, oder er wird storniert und Sie müssen ihn neu stellen. Wenn Sie nicht wissen, welcher Antrag Sie betrifft, sehen Sie auf der Seite mit den Unterlagen nach: Dort finden Sie <strong>alle Anträge von e-proxeneio</strong> mit ihren Unterlagen sowie eine Suche nach Stichwörtern.</p>
+      <p class="tip-links"><a href="dikaiologitika.html?lang=de">Unterlagen je Antrag</a></p>
+    </div>
+
+    <div class="tip">
+      <h3>Ihr Vorgang passt nirgends?</h3>
+      <p>Bevor Sie „Λοιπές προξενικές πράξεις“ (sonstige konsularische Vorgänge) oder „Λοιπές συμβολαιογραφικές πράξεις“ (sonstige notarielle Vorgänge) wählen, sehen Sie auf der <a href="dikaiologitika.html?lang=de">Seite mit den Unterlagen</a> nach, ob es für Ihren Vorgang einen eigenen Antrag gibt. Dort finden Sie alle Anträge von e-proxeneio.</p>
+      <p>Wenn nicht, öffnen Sie <a href="dikaiologitika.html?lang=de#RT47">Sonstige konsularische Vorgänge</a> oder <a href="dikaiologitika.html?lang=de#RT46">Sonstige notarielle Vorgänge</a> und suchen Sie in der dort aufgeführten Liste der Vorgänge Ihr Anliegen. <strong>Kopieren Sie den Vorgang aus der Liste und fügen Sie ihn</strong> im Feld <strong>„Σχόλια πολίτη“</strong> (Bürgerkommentare) im Abschnitt „Παρατηρήσεις“ (Bemerkungen) Ihres Antrags ein, oder <strong>beschreiben Sie dort, was Sie benötigen</strong>. Sie können es auch in einem beigefügten Dokument angeben.</p>
+      <div class="screenshot-wrap"><img class="screenshot" src="img/kathysterisi/sxolia-politi.webp" width="1063" height="553" alt="Der Abschnitt Bemerkungen im Antrag, mit dem Feld Bürgerkommentare"><div class="screenshot-caption">Das Feld „Σχόλια πολίτη“ (Bürgerkommentare) im Abschnitt „Παρατηρήσεις“ (Bemerkungen) des Antrags</div></div>
+      <p>Andernfalls muss die Behörde Sie zuerst kontaktieren, bevor Ihr Antrag in die nächste Phase gehen kann, und Ihr Antrag verzögert sich.</p>
+    </div>
+
+  </div>
+
+  <div class="section-header"><h2 id="de-section-2" tabindex="-1"><span class="section-num">2</span>Beim Ausfüllen</h2></div>
+  <div class="section-body">
+
+    <div class="tip">
+      <p class="scope scope-cat">Für Reisepässe</p>
+      <h3>Namen in griechischen Buchstaben</h3>
+      <p>Bei Anträgen auf einen Reisepass müssen die Namen <strong>zwingend in griechischen Buchstaben</strong> eingetragen werden, so wie in Ihren griechischen Dokumenten. Lateinische Buchstaben verursachen Probleme sowohl bei der Ausstellung als auch bei der Abholung des Reisepasses.</p>
+    </div>
+
+    <div class="tip">
+      <p class="scope scope-all">Für alle Anträge</p>
+      <h3>Nachweis des Wohnsitzes</h3>
+      <p>Fügen Sie ein Dokument bei, das zeigt, dass Sie im Bezirk des Konsulats wohnen, bei dem Sie den Antrag stellen. Das kann die Meldebescheinigung (Anmeldung) sein, ein Dokument einer Bank oder Behörde oder eine Wasser-, Strom- oder Gasrechnung. Verlangt wird er vor allem bei Reisepässen.</p>
+    </div>
+
+    <div class="tip">
+      <p class="scope scope-cat">Für Vollmachten</p>
+      <h3>Mehrere Vollmachtgeber</h3>
+      <p>Der Antrag bei e-proxeneio bietet nur Platz für die Angaben eines Vollmachtgebers. Bei mehreren Vollmachtgebern füllt <strong>jeder Vollmachtgeber</strong> ein eigenes Formular mit seinen Angaben und denen der Bevollmächtigten aus, und Sie fügen es dem Antrag bei. Vergessen Sie nicht, auch den <strong>Entwurf der Vollmacht</strong> beizufügen.</p>
+      <p class="tip-links"><a href="files/plirexousio-stoixeia-entolea.docx" download>Formular für die Angaben des Vollmachtgebers (Word, auf Griechisch)</a><a href="files/plirexousio-stoixeia-entolea.pdf" target="_blank" rel="noopener">Formular für die Angaben des Vollmachtgebers (PDF, auf Griechisch)</a></p>
+    </div>
+
+    <div class="tip">
+      <p class="scope scope-all">Für alle Anträge</p>
+      <h3>Fügen Sie möglichst viele Unterlagen bei</h3>
+      <p>Zum Einreichen des Antrags genügen die Unterlagen mit der Kennzeichnung „Mit dem Antrag“. Alle übrigen Unterlagen des Antrags werden jedoch <strong class="key">beim Termin benötigt</strong>. Je mehr Sie von Anfang an beifügen, desto gründlicher kann der Antrag geprüft werden, und Sie stehen beim Termin nicht ohne ein Dokument oder mit einem falschen oder unvollständigen Dokument da.</p>
+      <p class="tip-links"><a href="dikaiologitika.html?lang=de">Unterlagen je Antrag</a></p>
+    </div>
+
+  </div>
+
+  <div class="section-header"><h2 id="de-section-3" tabindex="-1"><span class="section-num">3</span>Nach dem Einreichen</h2></div>
+  <div class="section-body">
+
+    <div class="tip">
+      <h3>Prüfen Sie Ihren Antrag regelmäßig</h3>
+      <p>Benachrichtigungen per E-Mail können sich verzögern oder im Spam-Ordner landen. Melden Sie sich regelmäßig in Ihrem Konto an, <strong>immer auf dieselbe Weise</strong>, und prüfen Sie den „Ιστορικό αίτησης“ (Antragsverlauf) und die „Μηνύματα“ (Nachrichten).</p>
+      <p class="tip-links"><a href="odigos-e-proxeneio.html?lang=de#de-section-1">Anleitung zu e-proxeneio, Abschnitt 1</a></p>
+    </div>
+
+  </div>
+
+  <div class="next-step" data-next-step hidden></div>
+
+</div><!-- end pane-de -->
+
+<footer class="doc-footer">
+  <p>Ελληνική Πρεσβεία Βερολίνου — Προξενικό Τμήμα &nbsp;|&nbsp; Griechische Botschaft Berlin — Konsularabteilung</p>
+</footer>
+
+</main>
+
+<script>
+/* Γλώσσα: όπως στον οδηγό (?lang=, αλλιώς η τελευταία επιλογή, αλλιώς ελληνικά). */
+(function () {
+  'use strict';
+  const LANG_KEY = 'consulates-map-lang';   // ίδιο κλειδί με τις άλλες σελίδες
+  const tabs = Array.from(document.querySelectorAll('.lang-tab'));
+  const panes = Array.from(document.querySelectorAll('.lang-pane'));
+  const printButton = document.querySelector('.print-btn');
+  const PRINT = {
+    el: { label: 'Εκτύπωση / Αποθήκευση ως PDF', hint: 'Στον διάλογο εκτύπωσης επιλέξτε αποθήκευση ως PDF. Για καθαρότερο αποτέλεσμα απενεργοποιήστε κεφαλίδες και υποσέλιδα.' },
+    de: { label: 'Drucken / Als PDF speichern', hint: 'Wählen Sie im Druckdialog „Als PDF speichern“. Deaktivieren Sie für eine übersichtliche Ausgabe Kopf- und Fußzeilen.' }
+  };
+  printButton.addEventListener('click', () => window.print());
+
+  function setLanguage(value, focusTab) {
+    const lang = value === 'de' ? 'de' : 'el';
+    document.documentElement.lang = lang;
+    panes.forEach(pane => {
+      const active = pane.id === 'pane-' + lang;
+      pane.classList.toggle('active', active);
+      pane.hidden = !active;
+    });
+    tabs.forEach(tab => {
+      const active = tab.dataset.lang === lang;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focusTab) tab.focus();
+    });
+    printButton.querySelector('span').textContent = PRINT[lang].label;
+    printButton.title = PRINT[lang].hint;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (_) { /* file/private mode */ }
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+    } catch (_) { /* file: URLs */ }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => setLanguage(tab.dataset.lang, false));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') next = tabs[1 - index];
+      if (event.key === 'Home') next = tabs[0];
+      if (event.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { event.preventDefault(); setLanguage(next.dataset.lang, true); }
+    });
+  });
+
+  let initial = new URLSearchParams(location.search).get('lang');
+  if (!['el', 'de'].includes(initial)) {
+    try { initial = localStorage.getItem(LANG_KEY); } catch (_) { /* offline */ }
+  }
+  setLanguage(initial, false);
+})();
+</script>
+
+<!-- Τα στοιχεία των προξενείων (για το κουμπί «Μετάβαση στο e-proxeneio»): -->
+<script src="data/consulates.js"></script>
+<script>
+/* Όπως στον οδηγό: αν ο πολίτης ήρθε με γνωστό προξενείο (?c=muenchen), οι σύνδεσμοι προς
+   δικαιολογητικά και οδηγό το κρατούν, και το «Επόμενο βήμα» πηγαίνει στο e-proxeneio του.
+   Αλλιώς, «Βρείτε το προξενείο σας». */
+(function () {
+  'use strict';
+  const TEXT = {
+    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε το προξενείο σας και μεταβείτε στο e-proxeneio του', other: 'Άλλο προξενείο;', map: 'Βρείτε το προξενείο σας' },
+    de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat' }
+  };
+  let key = null;
+  try {
+    const slug = new URLSearchParams(location.search).get('c');
+    if (slug && typeof consulateFromSlug === 'function') key = consulateFromSlug(slug);
+  } catch (_) { /* χωρίς προξενείο */ }
+
+  if (key) {
+    document.querySelectorAll('a[href^="dikaiologitika.html"], a[href^="odigos-e-proxeneio.html"], a[href^="myconsullive.html"]').forEach(a => {
+      const url = new URL(a.getAttribute('href'), location.href);
+      url.searchParams.set('c', consulateSlug(key));
+      a.href = url.href;
+    });
+  }
+
+  function add(parent, tag, text) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
+
+  document.querySelectorAll('[data-next-step]').forEach(box => {
+    const lang = box.closest('.lang-pane').lang === 'de' ? 'de' : 'el';
+    const w = TEXT[lang];
+    add(add(box, 'p'), 'strong', w.lead);
+    const button = add(box, 'a');
+    button.className = 'next-eprox';
+    if (key) {
+      const info = consulateInfo[key];
+      button.href = info.eproxeneio;
+      button.target = '_blank';
+      button.rel = 'noopener noreferrer';
+      add(button, 'strong', w.eprox);
+      add(button, 'small', lang === 'de' ? info.de.full : info.full);
+      const other = add(box, 'p', w.other + ' ');
+      add(other, 'a', w.map).href = 'index.html?lang=' + lang;
+    } else {
+      button.href = 'index.html?lang=' + lang;
+      add(button, 'strong', w.find);
+    }
+    box.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
