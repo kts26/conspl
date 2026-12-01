@@ -110,6 +110,21 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
   .doc-footer { border-top: 1pt solid #000; margin-top: 0.5cm; }
 }
+
+/* Λιγότερο γεμάτο μπλε (1/12/2026): γεμάτο μπλε μένει μόνο η κεφαλίδα και ό,τι πατιέται.
+   Μόνο στην οθόνη· η εκτύπωση έχει ήδη δικούς της τίτλους χωρίς φόντο. */
+@media screen {
+  .lang-tabs-wrap { background: #fff; border-bottom: 1px solid #cdd5de; }
+  .lang-tab { color: #555; }
+  .lang-tab:hover { background: #f2f5f8; color: #003476; }
+  .lang-tab.active { background: #f2f5f8; color: #003476; }
+  .section-header { background: #0e7490; color: #fff; border: 1px solid #0e7490; }
+  .section-header .section-num { background: #fff; color: #0e7490; }
+  .step-num { background: #fff; color: #003476; box-shadow: inset 0 0 0 1.5px #4a80b8; }
+  .step-text strong { color: inherit; }
+  /* Το απαλό μπλε #e8f0f8 μόνο στους τίτλους ενοτήτων. Σημειώσεις: κρεμ. Βοηθητικά (λεζάντες, hover, πίνακες): γκρι. */
+  .print-btn:hover { background: #f3f4f6; }
+}
 </style>
 </head>
 <body>

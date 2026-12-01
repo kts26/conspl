@@ -402,6 +402,29 @@ hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 1.3
     .translated-badge { background: none; font-size: 8pt; }
     .doc-header-wrap { padding: 0; }
   }
+
+/* Λιγότερο γεμάτο μπλε (1/12/2026): γεμάτο μπλε μένει μόνο η κεφαλίδα και ό,τι πατιέται.
+   Μόνο στην οθόνη· η εκτύπωση έχει ήδη δικούς της τίτλους χωρίς φόντο. */
+@media screen {
+  .lang-tabs-wrap { background: #fff; border-bottom: 1px solid #cdd5de; }
+  .lang-tab { color: #555; }
+  .lang-tab:hover { background: #f2f5f8; color: #003476; }
+  .lang-tab.active { background: #f2f5f8; color: #003476; }
+  .section-header { background: #0e7490; color: #fff; border: 1px solid #0e7490; }
+  .section-header .section-num { background: #fff; color: #0e7490; }
+  .step-num { background: #fff; color: #003476; box-shadow: inset 0 0 0 1.5px #4a80b8; }
+  .step-text strong { color: inherit; }
+  /* Πράσινο = προτροπή: μόνο το κουμπί του επόμενου βήματος. */
+  .next-eprox { background: #1b7a3a; }
+  .next-eprox:hover { background: #15652f; }
+  /* Το απαλό μπλε #e8f0f8 μόνο στους τίτλους ενοτήτων. Σημειώσεις: κρεμ. Βοηθητικά (λεζάντες, hover, πίνακες): γκρι. */
+  .info-box { background: #fbf7ee; border-left-color: #c9a95c; }
+  /* Μέντα = «εδώ διαλέγετε / ψάχνετε» (κουμπιά επιλογής, αναζήτηση, περιεχόμενα). */
+  .guide-toc { background: #ecfdf5; border-color: #34d399; }
+  .screenshot-caption { background: #f3f4f6; }
+  #zoomTranslation { background: #f3f4f6; }
+  .print-btn:hover { background: #f3f4f6; }
+}
 </style>
 </head>
 <body>
