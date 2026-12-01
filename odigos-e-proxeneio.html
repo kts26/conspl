@@ -932,8 +932,8 @@ const SHOTS_DE = {
 (function () {
   'use strict';
   const TEXT = {
-    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε την προξενική σας αρχή και μεταβείτε στο e-proxeneio της', other: 'Άλλη προξενική αρχή;', map: 'Βρείτε την προξενική σας αρχή', tipsLead: 'Πριν την υποβολή:', tips: 'Για να μην καθυστερήσει η αίτησή σας' },
-    de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat', tipsLead: 'Vor dem Einreichen:', tips: 'Damit sich Ihr Antrag nicht verzögert' }
+    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε την Προξενική σας Αρχή', findSub: 'και μεταβείτε στο αντίστοιχο e-proxeneio', other: 'Άλλη προξενική αρχή;', map: 'Βρείτε την προξενική σας αρχή', tipsLead: 'Πριν την υποβολή:', tips: 'Για να μην καθυστερήσει η αίτησή σας' },
+    de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat', findSub: 'und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat', tipsLead: 'Vor dem Einreichen:', tips: 'Damit sich Ihr Antrag nicht verzögert' }
   };
   let key = null;
   try {
@@ -971,6 +971,7 @@ const SHOTS_DE = {
     } else {
       button.href = 'index.html?lang=' + lang;
       add(button, 'strong', w.find);
+      add(button, 'small', w.findSub);
     }
     const tips = add(box, 'p', w.tipsLead + ' ');
     add(tips, 'a', w.tips).href = 'kathysterisi.html?lang=' + lang + (key ? '&c=' + consulateSlug(key) : '');

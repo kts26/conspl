@@ -401,8 +401,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 (function () {
   'use strict';
   const TEXT = {
-    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε την προξενική σας αρχή και μεταβείτε στο e-proxeneio της', other: 'Άλλη προξενική αρχή;', map: 'Βρείτε την προξενική σας αρχή' },
-    de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat' }
+    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε την Προξενική σας Αρχή', findSub: 'και μεταβείτε στο αντίστοιχο e-proxeneio', other: 'Άλλη προξενική αρχή;', map: 'Βρείτε την προξενική σας αρχή' },
+    de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat', findSub: 'und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat' }
   };
   let key = null;
   try {
@@ -443,6 +443,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     } else {
       button.href = 'index.html?lang=' + lang;
       add(button, 'strong', w.find);
+      add(button, 'small', w.findSub);
     }
     box.hidden = false;
   });

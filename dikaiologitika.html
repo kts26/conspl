@@ -490,7 +490,8 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       tips: 'Συχνά προβλήματα',
       nextLead: 'Επόμενο βήμα:',
       nextEprox: 'Μετάβαση στο e-proxeneio',
-      nextFind: 'Βρείτε την προξενική σας αρχή και μεταβείτε στο e-proxeneio της',
+      nextFind: 'Βρείτε την Προξενική σας Αρχή',
+      nextFindSub: 'και μεταβείτε στο αντίστοιχο e-proxeneio',
       nextHelp: 'Χρειάζεστε βοήθεια με την αίτηση;',
       nextGuide: 'Οδηγός χρήσης e-proxeneio',
       nextOther: 'Άλλη προξενική αρχή;',
@@ -537,7 +538,8 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       tips: 'Häufige Probleme',
       nextLead: 'Nächster Schritt:',
       nextEprox: 'Weiter zu e-proxeneio',
-      nextFind: 'Finden Sie Ihr Konsulat und wechseln Sie zu dessen e-proxeneio',
+      nextFind: 'Finden Sie Ihr Konsulat',
+      nextFindSub: 'und wechseln Sie zu dessen e-proxeneio',
       nextHelp: 'Brauchen Sie Hilfe beim Antrag?',
       nextGuide: 'Anleitung zu e-proxeneio',
       nextOther: 'Anderes Konsulat?',
@@ -860,6 +862,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     } else {
       button.href = MAP_PAGE + '?lang=' + state.lang;
       button.appendChild(el('strong', '', t().nextFind));
+      button.appendChild(el('small', '', t().nextFindSub));
     }
     box.appendChild(button);
     const help = el('p', '', t().nextHelp + ' ');
