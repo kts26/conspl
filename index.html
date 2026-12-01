@@ -204,7 +204,14 @@
   .eprox-btn:hover { background: #15652f; }
   /* Μέντα = «εδώ ψάχνετε / διαλέγετε», όπως στα δικαιολογητικά. */
   .search-box { background: #e8ecf0; border: 2px solid #34d399; }
+  /* Κάρτα: πρώτα ενημέρωση (οδηγός, δικαιολογητικά), τελευταία η πράξη (1/12). */
+  .result-card .guide-cta[data-guide-link] { margin-top: 14px; }
+  .result-card .eprox-btn { margin: 0 0 8px; }
+  /* «Πριν την υποβολή» αμέσως πάνω από το πράσινο κουμπί, όπως στον οδηγό και στα δικαιολογητικά (1/12). */
+  .tips-line { margin: 2px 0 10px; font-size: 0.9rem; color: #333; }
+  .tips-line a { font-weight: 600; }
 }
+@media print { .tips-line { display: none; } }
 </style>
 </head>
 <body>
@@ -249,7 +256,8 @@
         <li><span class="num">2</span><span data-i18n="step2">Μεταβείτε στο e-proxeneio της προξενικής σας αρχής.</span></li>
         <li><span class="num">3</span><span data-i18n="step3">Υποβάλετε την αίτησή σας διαδικτυακά μαζί με τα δικαιολογητικά· μετά κλείστε ραντεβού μέσω της αίτησης.</span></li>
       </ol>
-      <p class="help-links"><a data-guide-link href="odigos-e-proxeneio.html?lang=el" data-i18n="guideLinkShort">Οδηγός χρήσης e-proxeneio</a><span aria-hidden="true"> · </span><a data-tips-link href="kathysterisi.html?lang=el" data-i18n="tipsLinkShort">Για να μην καθυστερήσει η αίτησή σας</a><span aria-hidden="true"> · </span><a data-docs-link href="dikaiologitika.html?lang=el" data-i18n="docsLinkShort">Δικαιολογητικά ανά αίτηση</a></p>
+      <a class="guide-cta" data-guide-link href="odigos-e-proxeneio.html?lang=el"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M4 19.5A2 2 0 0 1 6 18h13"/><path d="M8 7h7"/><path d="M8 11h5"/></svg><span class="txt"><strong data-i18n="guideCtaTitle">Πώς υποβάλλετε αίτηση στο e-proxeneio</strong><small data-i18n="guideCtaSub">Αναλυτικός οδηγός με εικόνες · αποθήκευση ως PDF</small></span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      <p class="help-links"><a data-tips-link href="kathysterisi.html?lang=el" data-i18n="tipsLinkShort">Για να μην καθυστερήσει η αίτησή σας</a><span aria-hidden="true"> · </span><a data-docs-link href="dikaiologitika.html?lang=el" data-i18n="docsLinkShort">Δικαιολογητικά ανά αίτηση</a></p>
     </div>
 
     <div class="result-card" id="resultCard" aria-live="polite">
@@ -257,13 +265,14 @@
       <div class="consulate-name" id="resultName"></div>
       <div class="bundesland-label" id="resultBundesland"></div>
 
+      <a class="guide-cta" data-guide-link href="odigos-e-proxeneio.html?lang=el"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M4 19.5A2 2 0 0 1 6 18h13"/><path d="M8 7h7"/><path d="M8 11h5"/></svg><span class="txt"><strong data-i18n="guideCtaTitle">Πώς υποβάλλετε αίτηση στο e-proxeneio</strong><small data-i18n="guideCtaSub">Αναλυτικός οδηγός με εικόνες · αποθήκευση ως PDF</small></span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      <a class="guide-cta" data-docs-link href="dikaiologitika.html?lang=el"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M9 12l2 2 4-4"/><path d="M9 17h6"/></svg><span class="txt"><strong data-i18n="docsCtaTitle">Δείτε τα δικαιολογητικά που χρειάζεστε</strong><small data-i18n="docsCtaSub">Δικαιολογητικά και κόστος για κάθε αίτηση</small></span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      <p class="tips-line"><strong data-i18n="tipsLead">Πριν την υποβολή:</strong> <a data-tips-link href="kathysterisi.html?lang=el" data-i18n="tipsLinkShort">Για να μην καθυστερήσει η αίτησή σας</a></p>
       <a class="eprox-btn" id="btnEproxeneio" href="#" target="_blank" rel="noopener noreferrer">
         <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>
         <span class="txt"><strong data-i18n="eproxTitle">Μετάβαση στο e-proxeneio</strong><small data-i18n="eproxSub">Διαδικτυακή υποβολή αιτήσεων· το ραντεβού κλείνεται μέσω της αίτησης</small></span>
         <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="guide-cta" data-docs-link href="dikaiologitika.html?lang=el"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M9 12l2 2 4-4"/><path d="M9 17h6"/></svg><span class="txt"><strong data-i18n="docsCtaTitle">Δείτε τα δικαιολογητικά που χρειάζεστε</strong><small data-i18n="docsCtaSub">Δικαιολογητικά και κόστος για κάθε αίτηση</small></span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
-      <a class="guide-cta" data-guide-link href="odigos-e-proxeneio.html?lang=el"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M4 19.5A2 2 0 0 1 6 18h13"/><path d="M8 7h7"/><path d="M8 11h5"/></svg><span class="txt"><strong data-i18n="guideCtaTitle">Πώς υποβάλλετε αίτηση στο e-proxeneio</strong><small data-i18n="guideCtaSub">Αναλυτικός οδηγός με εικόνες · αποθήκευση ως PDF</small></span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
 
       <div class="contact">
         <div class="detail"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="resultAddress"></span></div>
@@ -337,6 +346,7 @@ const plzOverrides = {"19273":{"choices":[{"ort":"Amt Neuhaus","bl":"Niedersachs
       docsLinkShort: 'Δικαιολογητικά ανά αίτηση',
       guideLinkShort: 'Οδηγός χρήσης e-proxeneio',
       tipsLinkShort: 'Για να μην καθυστερήσει η αίτησή σας',
+      tipsLead: 'Πριν την υποβολή:',
       docsCtaTitle: 'Δείτε τα δικαιολογητικά που χρειάζεστε',
       docsCtaSub: 'Δικαιολογητικά και κόστος για κάθε αίτηση',
       guideCtaTitle: 'Πώς υποβάλλετε αίτηση στο e-proxeneio',
@@ -380,6 +390,7 @@ const plzOverrides = {"19273":{"choices":[{"ort":"Amt Neuhaus","bl":"Niedersachs
       docsLinkShort: 'Unterlagen je Antrag',
       guideLinkShort: 'Anleitung zu e-proxeneio',
       tipsLinkShort: 'Damit sich Ihr Antrag nicht verzögert',
+      tipsLead: 'Vor dem Einreichen:',
       docsCtaTitle: 'Welche Unterlagen Sie benötigen',
       docsCtaSub: 'Unterlagen und Gebühren für jeden Antrag',
       guideCtaTitle: 'So stellen Sie einen Antrag bei e-proxeneio',

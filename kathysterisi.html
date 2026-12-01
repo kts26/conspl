@@ -151,6 +151,12 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   /* Το απαλό μπλε #e8f0f8 μόνο στους τίτλους ενοτήτων. Σημειώσεις: κρεμ. Βοηθητικά (λεζάντες, hover, πίνακες): γκρι. */
   /* Μέντα = «εδώ διαλέγετε / ψάχνετε» (κουμπιά επιλογής, αναζήτηση, περιεχόμενα). */
   .guide-toc { background: #ecfdf5; border-color: #34d399; }
+  .guide-toc ol { flex-direction: column; gap: 0; }   /* κάθετα περιεχόμενα (1/12) */
+  .guide-toc a { padding: 3px 0; }
+  .guide-toc { max-width: 32rem; margin-left: auto; margin-right: auto; }   /* περίπου το μισό πλάτος, στο κέντρο (1/12) */
+  .guide-toc { text-align: center; }   /* τίτλος στο κέντρο, λίστα στοιχισμένη στο κέντρο του πλαισίου (1/12) */
+  .guide-toc strong { display: block; }
+  .guide-toc ol { display: inline-flex; text-align: left; }
   .screenshot-caption { background: #f3f4f6; }
   .scope-all { background: #fff; }
   .print-btn:hover { background: #f3f4f6; }
@@ -192,12 +198,6 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   <div class="section-body">
 
     <div class="tip">
-      <h3>Μήπως η υπόθεσή σας εξυπηρετείται με βιντεοκλήση;</h3>
-      <p>Ορισμένες υπηρεσίες παρέχονται με βιντεοκλήση μέσω του <strong>myConsulLive</strong>, χωρίς να έρθετε στην προξενική αρχή. Δείτε αν η δική σας είναι μία από αυτές:</p>
-      <p class="tip-links"><a href="myconsullive.html?lang=el">Υπηρεσίες με βιντεοκλήση (myConsulLive)</a></p>
-    </div>
-
-    <div class="tip">
       <h3>Υποβάλετε στη σωστή προξενική αρχή</h3>
       <p>Η αίτηση υποβάλλεται στην προξενική αρχή στην περιφέρεια της οποίας μένετε. Βρείτε τη δική σας με τον ταχυδρομικό σας κώδικα:</p>
       <p class="tip-links"><a href="index.html?lang=el">Βρείτε την προξενική σας αρχή</a></p>
@@ -215,6 +215,12 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
       <p>Αν δεν υπάρχει, πηγαίνετε στις <a href="dikaiologitika.html?lang=el#RT47">Λοιπές προξενικές πράξεις</a> ή στις <a href="dikaiologitika.html?lang=el#RT46">Λοιπές συμβολαιογραφικές πράξεις</a> και βρείτε στη λίστα των πράξεων που παρατίθενται εκεί το αίτημά σας. <strong>Αντιγράψτε την πράξη από τη λίστα και επικολλήστε την</strong> στο πεδίο <strong>«Σχόλια πολίτη»</strong> (ενότητα «Παρατηρήσεις») της αίτησής σας, ή <strong>περιγράψτε εκεί τι χρειάζεστε</strong>. Μπορείτε να το γράψετε και σε ένα έγγραφο που επισυνάπτετε.</p>
       <div class="screenshot-wrap"><img class="screenshot" src="img/kathysterisi/sxolia-politi.webp" width="1063" height="553" alt="Η ενότητα Παρατηρήσεις της αίτησης, με το πεδίο Σχόλια πολίτη"><div class="screenshot-caption">Το πεδίο «Σχόλια πολίτη», στην ενότητα «Παρατηρήσεις» της αίτησης</div></div>
       <p>Αν δεν γίνει αυτή η διαδικασία, ο υπάλληλος θα πρέπει πρώτα να επικοινωνήσει μαζί σας, πριν η αίτησή σας προχωρήσει στο επόμενο στάδιο, και έτσι η αίτηση καθυστερεί.</p>
+    </div>
+
+    <div class="tip">
+      <h3>Μήπως η υπόθεσή σας εξυπηρετείται με βιντεοκλήση;</h3>
+      <p>Ορισμένες υπηρεσίες παρέχονται με βιντεοκλήση μέσω του <strong>myConsulLive</strong>, χωρίς να έρθετε στην προξενική αρχή. Δείτε αν η δική σας είναι μία από αυτές:</p>
+      <p class="tip-links"><a href="myconsullive.html?lang=el">Υπηρεσίες με βιντεοκλήση (myConsulLive)</a></p>
     </div>
 
   </div>
@@ -276,12 +282,6 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   <div class="section-body">
 
     <div class="tip">
-      <h3>Lässt sich Ihr Anliegen per Videoanruf erledigen?</h3>
-      <p>Einige Dienstleistungen werden per Videoanruf über <strong>myConsulLive</strong> erledigt, ohne dass Sie ins Konsulat kommen müssen. Prüfen Sie, ob Ihr Anliegen dazugehört:</p>
-      <p class="tip-links"><a href="myconsullive.html?lang=de">Dienstleistungen per Videoanruf (myConsulLive)</a></p>
-    </div>
-
-    <div class="tip">
       <h3>Beim richtigen Konsulat einreichen</h3>
       <p>Der Antrag wird bei dem Konsulat eingereicht, in dessen Bezirk Sie wohnen. Finden Sie Ihr Konsulat über Ihre Postleitzahl:</p>
       <p class="tip-links"><a href="index.html?lang=de">Finden Sie Ihr Konsulat</a></p>
@@ -299,6 +299,12 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
       <p>Wenn nicht, öffnen Sie <a href="dikaiologitika.html?lang=de#RT47">Sonstige konsularische Vorgänge</a> oder <a href="dikaiologitika.html?lang=de#RT46">Sonstige notarielle Vorgänge</a> und suchen Sie in der dort aufgeführten Liste der Vorgänge Ihr Anliegen. <strong>Kopieren Sie den Vorgang aus der Liste und fügen Sie ihn</strong> im Feld <strong>„Σχόλια πολίτη“</strong> (Bürgerkommentare) im Abschnitt „Παρατηρήσεις“ (Bemerkungen) Ihres Antrags ein, oder <strong>beschreiben Sie dort, was Sie benötigen</strong>. Sie können es auch in einem beigefügten Dokument angeben.</p>
       <div class="screenshot-wrap"><img class="screenshot" src="img/kathysterisi/sxolia-politi.webp" width="1063" height="553" alt="Der Abschnitt Bemerkungen im Antrag, mit dem Feld Bürgerkommentare"><div class="screenshot-caption">Das Feld „Σχόλια πολίτη“ (Bürgerkommentare) im Abschnitt „Παρατηρήσεις“ (Bemerkungen) des Antrags</div></div>
       <p>Andernfalls muss die Behörde Sie zuerst kontaktieren, bevor Ihr Antrag in die nächste Phase gehen kann, und Ihr Antrag verzögert sich.</p>
+    </div>
+
+    <div class="tip">
+      <h3>Lässt sich Ihr Anliegen per Videoanruf erledigen?</h3>
+      <p>Einige Dienstleistungen werden per Videoanruf über <strong>myConsulLive</strong> erledigt, ohne dass Sie ins Konsulat kommen müssen. Prüfen Sie, ob Ihr Anliegen dazugehört:</p>
+      <p class="tip-links"><a href="myconsullive.html?lang=de">Dienstleistungen per Videoanruf (myConsulLive)</a></p>
     </div>
 
   </div>
