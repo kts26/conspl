@@ -238,6 +238,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
 .d-notes p + p { margin-top: 0.3rem; }
 .d-link { margin-top: 0.35rem; font-size: 0.9rem; overflow-wrap: anywhere; }
 .chk { display: none; }
+.req-note { margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
 
 .cost-table td.c-price { white-space: nowrap; font-weight: 700; text-align: right; width: 7rem; font-variant-numeric: tabular-nums; }
 .cost-table th.c-price { text-align: right; }
@@ -339,6 +340,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
   .chk { display: inline-block; width: 0.32cm; height: 0.32cm; border: 1pt solid #000; margin-right: 0.2cm; vertical-align: -0.03cm; }
   .d-notes { color: #000; font-size: 9.5pt; }
   .d-link { font-size: 9pt; }
+  .req-note { color: #000; font-size: 8.5pt; }
   .d-link a::after { content: " — " attr(href); }
   .print-url { display: block; margin-top: 0.5cm; font-size: 8.5pt; color: #444; overflow-wrap: anywhere; }
   .doc-footer { border-top: 1pt solid #000; margin-top: 0.4cm; padding-top: 0.2cm; break-inside: avoid; page-break-inside: avoid; }
@@ -355,7 +357,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     <div class="site-label">e-proxeneio.mfa.gr/ypex</div>
     <h1>Δείτε τα δικαιολογητικά που χρειάζεστε<br>
     <span lang="de">Welche Unterlagen Sie benötigen</span></h1>
-    <div class="subtitle">Ελληνικά Προξενεία στη Γερμανία &nbsp;·&nbsp; Griechische Konsulate in Deutschland</div>
+    <div class="subtitle">Ελληνικές Προξενικές Αρχές στη Γερμανία &nbsp;·&nbsp; Griechische Konsulate in Deutschland</div>
   </div>
 </div>
 
@@ -472,11 +474,12 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       docs: 'Δικαιολογητικά',
       docsNone: 'Δεν αναφέρονται δικαιολογητικά για αυτή την αίτηση.',
       whenIntro: 'Όλα τα δικαιολογητικά του πίνακα είναι απαραίτητα για την πράξη. Η ετικέτα κάθε δικαιολογητικού δείχνει μόνο πότε το υποβάλλετε:',
-      whenReq: 'Με την αίτηση',
+      whenReq: 'Με την αίτηση¹',
       whenReqText: 'Το επισυνάπτετε υποχρεωτικά στην ηλεκτρονική αίτηση. Χωρίς αυτό η αίτηση δεν μπορεί να υποβληθεί.',
       whenOpt: 'Με την αίτηση ή στο ραντεβού',
       whenOptText: 'Το επισυνάπτετε στην αίτηση ή το φέρνετε μαζί σας στο ραντεβού.',
       whenOutro: 'Όσο περισσότερα επισυνάψετε από την αρχή, τόσο πιο γρήγορα προχωρά η αίτησή σας.',
+      reqNote: '¹ Στο e-proxeneio τα δικαιολογητικά αυτά έχουν δίπλα τους αστεράκι (*).',
       colDoc: 'Δικαιολογητικό',
       colWhen: 'Πότε το υποβάλλετε',
       cost: 'Κόστος',
@@ -487,11 +490,11 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       tips: 'Συχνά προβλήματα',
       nextLead: 'Επόμενο βήμα:',
       nextEprox: 'Μετάβαση στο e-proxeneio',
-      nextFind: 'Βρείτε το προξενείο σας και μεταβείτε στο e-proxeneio του',
+      nextFind: 'Βρείτε την προξενική σας αρχή και μεταβείτε στο e-proxeneio της',
       nextHelp: 'Χρειάζεστε βοήθεια με την αίτηση;',
       nextGuide: 'Οδηγός χρήσης e-proxeneio',
-      nextOther: 'Άλλο προξενείο;',
-      nextMap: 'Βρείτε το προξενείο σας',
+      nextOther: 'Άλλη προξενική αρχή;',
+      nextMap: 'Βρείτε την προξενική σας αρχή',
       nextTipsLead: 'Πριν την υποβολή:',
       nextTips: 'Για να μην καθυστερήσει η αίτησή σας',
       printUrl: 'Η σελίδα αυτή: ',
@@ -518,11 +521,12 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       docs: 'Unterlagen',
       docsNone: 'Für diesen Antrag sind keine Unterlagen angegeben.',
       whenIntro: 'Alle Unterlagen in der Tabelle sind für den Vorgang erforderlich. Die Kennzeichnung zeigt nur, wann Sie die jeweilige Unterlage einreichen:',
-      whenReq: 'Mit dem Antrag',
+      whenReq: 'Mit dem Antrag¹',
       whenReqText: 'Sie müssen die Unterlage dem Online-Antrag beifügen. Ohne sie kann der Antrag nicht eingereicht werden.',
       whenOpt: 'Mit dem Antrag oder beim Termin',
       whenOptText: 'Sie fügen die Unterlage dem Antrag bei oder bringen sie zum Termin mit.',
       whenOutro: 'Je mehr Unterlagen Sie von Anfang an beifügen, desto schneller wird Ihr Antrag bearbeitet.',
+      reqNote: '¹ In e-proxeneio sind diese Unterlagen mit einem Sternchen (*) gekennzeichnet.',
       colDoc: 'Unterlage',
       colWhen: 'Wann einzureichen',
       cost: 'Gebühren',
@@ -760,6 +764,9 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     table.appendChild(body);
     wrap.appendChild(table);
     box.appendChild(wrap);
+    /* Υποσημείωση για την ετικέτα «Με την αίτηση¹». */
+    const note = el('p', 'req-note', t().reqNote); note.lang = state.lang;
+    box.appendChild(note);
     return box;
   }
 

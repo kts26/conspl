@@ -76,6 +76,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 .scope-all { color: #003476; background: #e8f0f8; border-color: #4a80b8; }
 /* Η φράση-κλειδί, σαν μαρκαδόρος. */
 .key { background: linear-gradient(transparent 55%, #ffd2ad 55%); padding: 0 2px; }
+/* Υποσημείωση (π.χ. για το αστεράκι του e-proxeneio). */
+.tip .footnote { font-size: 0.85rem; color: var(--text-muted); }
 
 .screenshot-wrap { margin: 0.8rem 0 0.2rem; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: #fff; max-width: 560px; }
 .screenshot { display: block; width: 100%; height: auto; }
@@ -125,6 +127,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   .tip h3 { color: #000; }
   .scope { color: #000 !important; background: none !important; border-color: #000 !important; }
   .key { background: none; text-decoration: underline; text-decoration-thickness: 1.5pt; }
+  .tip .footnote { color: #000; font-size: 9pt; }
   .screenshot-wrap { max-width: 9cm; }
   a { color: #000; }
   .tip-links a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 0.85em; word-break: break-all; }
@@ -144,7 +147,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     <div class="site-label">e-proxeneio.mfa.gr/ypex</div>
     <h1>Για να μην καθυστερήσει η αίτησή σας<br>
     <span lang="de">Damit sich Ihr Antrag nicht verzögert</span></h1>
-    <div class="subtitle">Ελληνικά Προξενεία στη Γερμανία &nbsp;·&nbsp; Griechische Konsulate in Deutschland</div>
+    <div class="subtitle">Ελληνικές Προξενικές Αρχές στη Γερμανία &nbsp;·&nbsp; Griechische Konsulate in Deutschland</div>
   </div>
 </div>
 
@@ -168,14 +171,14 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 
     <div class="tip">
       <h3>Μήπως η υπόθεσή σας εξυπηρετείται με βιντεοκλήση;</h3>
-      <p>Ορισμένες υπηρεσίες παρέχονται με βιντεοκλήση μέσω του <strong>myConsulLive</strong>, χωρίς να έρθετε στο προξενείο. Δείτε αν η δική σας είναι μία από αυτές:</p>
+      <p>Ορισμένες υπηρεσίες παρέχονται με βιντεοκλήση μέσω του <strong>myConsulLive</strong>, χωρίς να έρθετε στην προξενική αρχή. Δείτε αν η δική σας είναι μία από αυτές:</p>
       <p class="tip-links"><a href="myconsullive.html?lang=el">Υπηρεσίες με βιντεοκλήση (myConsulLive)</a></p>
     </div>
 
     <div class="tip">
-      <h3>Υποβάλετε στο σωστό προξενείο</h3>
-      <p>Η αίτηση υποβάλλεται στο προξενείο της περιοχής όπου μένετε. Βρείτε το δικό σας με τον ταχυδρομικό σας κώδικα:</p>
-      <p class="tip-links"><a href="index.html?lang=el">Βρείτε το προξενείο σας</a></p>
+      <h3>Υποβάλετε στη σωστή προξενική αρχή</h3>
+      <p>Η αίτηση υποβάλλεται στην προξενική αρχή στην περιφέρεια της οποίας μένετε. Βρείτε τη δική σας με τον ταχυδρομικό σας κώδικα:</p>
+      <p class="tip-links"><a href="index.html?lang=el">Βρείτε την προξενική σας αρχή</a></p>
     </div>
 
     <div class="tip">
@@ -206,7 +209,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     <div class="tip">
       <p class="scope scope-all">Για όλες τις αιτήσεις</p>
       <h3>Αποδεικτικό κατοικίας</h3>
-      <p>Επισυνάψτε ένα έγγραφο που δείχνει ότι μένετε στην περιοχή του προξενείου όπου υποβάλλετε την αίτηση. Μπορεί να είναι η βεβαίωση δήλωσης κατοικίας (Anmeldung / Meldebescheinigung), ένα έγγραφο τράπεζας ή δημόσιας υπηρεσίας, ή ένας λογαριασμός νερού, ρεύματος ή αερίου. Ζητείται κυρίως στα διαβατήρια.</p>
+      <p>Επισυνάψτε ένα έγγραφο που δείχνει ότι μένετε στην περιφέρεια της προξενικής αρχής όπου υποβάλλετε την αίτηση. Μπορεί να είναι η βεβαίωση δήλωσης κατοικίας (Anmeldung / Meldebescheinigung), ένα έγγραφο τράπεζας ή δημόσιας υπηρεσίας, ή ένας λογαριασμός νερού, ρεύματος ή αερίου. Ζητείται κυρίως στα διαβατήρια.</p>
     </div>
 
     <div class="tip">
@@ -219,7 +222,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     <div class="tip">
       <p class="scope scope-all">Για όλες τις αιτήσεις</p>
       <h3>Επισυνάψτε όσο περισσότερα δικαιολογητικά μπορείτε</h3>
-      <p>Για να υποβληθεί η αίτηση, αρκούν τα δικαιολογητικά με την ετικέτα «Με την αίτηση». Όλα τα υπόλοιπα δικαιολογητικά της αίτησης όμως <strong class="key">χρειάζονται στο ραντεβού</strong>. Όσο περισσότερα επισυνάψετε από την αρχή, τόσο καλύτερος γίνεται ο έλεγχος της αίτησης, και δεν θα βρεθείτε στο ραντεβού χωρίς κάποιο έγγραφο, ή με λάθος ή ελλιπές έγγραφο.</p>
+      <p>Για να υποβληθεί η αίτηση, αρκούν τα δικαιολογητικά με την ετικέτα «Με την αίτηση»¹. Όλα τα υπόλοιπα δικαιολογητικά της αίτησης όμως <strong class="key">χρειάζονται στο ραντεβού</strong>. Όσο περισσότερα επισυνάψετε από την αρχή, τόσο καλύτερος γίνεται ο έλεγχος της αίτησης, και δεν θα βρεθείτε στο ραντεβού χωρίς κάποιο έγγραφο, ή με λάθος ή ελλιπές έγγραφο.</p>
+      <p class="footnote">¹ Στο e-proxeneio τα δικαιολογητικά αυτά έχουν δίπλα τους αστεράκι (*).</p>
       <p class="tip-links"><a href="dikaiologitika.html?lang=el">Δικαιολογητικά ανά αίτηση</a></p>
     </div>
 
@@ -302,7 +306,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     <div class="tip">
       <p class="scope scope-all">Für alle Anträge</p>
       <h3>Fügen Sie möglichst viele Unterlagen bei</h3>
-      <p>Zum Einreichen des Antrags genügen die Unterlagen mit der Kennzeichnung „Mit dem Antrag“. Alle übrigen Unterlagen des Antrags werden jedoch <strong class="key">beim Termin benötigt</strong>. Je mehr Sie von Anfang an beifügen, desto gründlicher kann der Antrag geprüft werden, und Sie stehen beim Termin nicht ohne ein Dokument oder mit einem falschen oder unvollständigen Dokument da.</p>
+      <p>Zum Einreichen des Antrags genügen die Unterlagen mit der Kennzeichnung „Mit dem Antrag“¹. Alle übrigen Unterlagen des Antrags werden jedoch <strong class="key">beim Termin benötigt</strong>. Je mehr Sie von Anfang an beifügen, desto gründlicher kann der Antrag geprüft werden, und Sie stehen beim Termin nicht ohne ein Dokument oder mit einem falschen oder unvollständigen Dokument da.</p>
+      <p class="footnote">¹ In e-proxeneio sind diese Unterlagen mit einem Sternchen (*) gekennzeichnet.</p>
       <p class="tip-links"><a href="dikaiologitika.html?lang=de">Unterlagen je Antrag</a></p>
     </div>
 
@@ -396,7 +401,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 (function () {
   'use strict';
   const TEXT = {
-    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε το προξενείο σας και μεταβείτε στο e-proxeneio του', other: 'Άλλο προξενείο;', map: 'Βρείτε το προξενείο σας' },
+    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε την προξενική σας αρχή και μεταβείτε στο e-proxeneio της', other: 'Άλλη προξενική αρχή;', map: 'Βρείτε την προξενική σας αρχή' },
     de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat' }
   };
   let key = null;
