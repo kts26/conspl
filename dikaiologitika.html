@@ -384,6 +384,13 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
   .pick { background: #f0f7fa; border-color: #c5d7e2; }
   .pick:hover { background: #deedf4; }
   .pick[aria-pressed="true"] { background: #cce8ef; border-color: #003476; }
+  /* Οι πράξεις που βρήκε η αναζήτηση: το κίτρινο του πλαισίου αναζήτησης (2/12). Δεν τυπώνεται. */
+  .cost-table tr.hit { background: #fffbdb; }
+  .cost-table tr.hit td:first-child { box-shadow: inset 4px 0 0 #e5c65b; }
+  @media (max-width: 640px) {
+    .cost-table tr.hit { box-shadow: inset 4px 0 0 #e5c65b; }
+    .cost-table tr.hit td:first-child { box-shadow: none; }
+  }
 }
 </style>
 </head>
@@ -499,6 +506,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       searchClear: 'Καθαρισμός',
       found: n => n === 1 ? 'Βρέθηκε 1 αίτηση:' : 'Βρέθηκαν ' + n + ' αιτήσεις:',
       notFound: q => 'Δεν βρέθηκε αίτηση για «' + q + '». Δοκιμάστε άλλη λέξη ή πατήστε «Καθαρισμός» και διαλέξτε κατηγορία.',
+      moreRows: n => n === 1 ? '+1 ακόμη πράξη' : '+' + n + ' ακόμη πράξεις',
       step1: 'Διαλέξτε κατηγορία',
       step2: 'Διαλέξτε αίτηση',
       step2Empty: 'Διαλέξτε πρώτα μια κατηγορία.',
@@ -547,6 +555,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       searchClear: 'Zurücksetzen',
       found: n => n === 1 ? '1 Antrag gefunden:' : n + ' Anträge gefunden:',
       notFound: q => 'Kein Antrag zu „' + q + '“ gefunden. Versuchen Sie ein anderes Wort oder klicken Sie auf „Zurücksetzen“ und wählen Sie eine Kategorie.',
+      moreRows: n => n === 1 ? '+1 weiterer Vorgang' : '+' + n + ' weitere Vorgänge',
       step1: 'Kategorie wählen',
       step2: 'Antrag wählen',
       step2Empty: 'Wählen Sie zuerst eine Kategorie.',
@@ -593,7 +602,8 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
 
   const $ = id => document.getElementById(id);
   const tabs = Array.from(document.querySelectorAll('.lang-tab'));
-  const state = { lang: 'el', cat: null, code: null, query: '' };
+  const state = { lang: 'el', cat: null, code: null, query: '', marks: null };
+  const MAX_ROWS = 3;   // πράξεις του κόστους ανά αίτηση στα αποτελέσματα της αναζήτησης
   let copyTimer = 0;
 
   function el(tag, className, text) {
@@ -637,35 +647,59 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
      Αγνοεί τόνους και κεφαλαία και κόβει την κατάληξη, ώστε το «διαβατήριο»
      να βρίσκει και το «διαβατηρίου». Ψάχνει στο όνομα της αίτησης, στην
      κατηγορία, στις πράξεις του πίνακα κόστους και σε ένα προαιρετικό πεδίο
-     «keywords» της αίτησης (λέξεις που γράφει ο κόσμος, π.χ. «παιδί»). */
+     «keywords» της αίτησης (λέξεις που γράφει ο κόσμος, π.χ. «παιδί»).
+     2/12/2026: ταιριάζει από την αρχή κάθε λέξης, ώστε το «σορ» να μη βρίσκει το
+     «προσωρινή»· οι λατινικές λέξεις με 4+ γράμματα και στη μέση της λέξης, για τις
+     γερμανικές σύνθετες (Pass → Reisepass). Ανέχεται τα συνηθισμένα ορθογραφικά λάθη
+     στα ελληνικά (ο=ω, η=ι=υ=ει=οι, αι=ε): το «σωρ» βρίσκει τη «Σορού». Όσες αιτήσεις
+     ταιριάζουν με τη σωστή ορθογραφία μπαίνουν πρώτες. */
   function norm(text) {
     return String(text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ς/g, 'σ').replace(/ß/g, 'ss');
   }
-  function stems(query) {
-    return norm(query).split(/[^a-zα-ω0-9]+/).filter(Boolean).map(word => {
-      const cut = word.replace(/[αεηιουωσν]{1,2}$/, '');
-      return word.length >= 4 && cut.length >= 3 ? cut : word;
+  /* Ανοχή ορθογραφίας. Αλλάζει μόνο ελληνικά γράμματα, άρα τα γερμανικά μένουν ίδια. */
+  function fold(text) {
+    return text.replace(/ει|οι/g, 'ι').replace(/αι/g, 'ε').replace(/[ηυ]/g, 'ι').replace(/ω/g, 'ο');
+  }
+  function same(text) { return text; }
+  /* Οι λέξεις της αναζήτησης, χωρίς την κατάληξη (1–2 φωνήεντα, σ ή ν). Η ρίζα κρατά
+     τουλάχιστον 4 γράμματα, ώστε π.χ. το «πλοίου» να μη γίνει «πλι» και βρει το «πληρεξούσιο». */
+  function stems(query, spell) {
+    return spell(norm(query)).split(/[^a-zα-ω0-9]+/).filter(Boolean).map(word => {
+      for (const n of [2, 1]) {
+        const cut = word.slice(0, -n);
+        if (cut.length >= 4 && /^[αεηιουωσν]+$/.test(word.slice(-n))) return cut;
+      }
+      return word;
     });
+  }
+  function matches(text, words, spell) {
+    const hay = ' ' + spell(norm(text)).split(/[^a-zα-ω0-9]+/).join(' ');
+    return words.every(word => hay.includes(/^[a-z]{4,}$/.test(word) ? word : ' ' + word));
   }
   function search(query) {
     const d = data();
-    const words = stems(query);
-    if (!d || !words.length) return [];
+    const exact = stems(query, same);
+    const loose = stems(query, fold);
+    if (!d || !loose.length) return [];
     const hits = [];
     d.categories.forEach((cat, c) => {
       cat.apps.forEach(app => {
         const fields = [{ rank: 0, text: app.name }, { rank: 1, text: (app.keywords || []).join(' ') }, { rank: 2, text: cat.title }]
-          .concat((app.cost || []).map(row => ({ rank: 3, text: row.label, show: row.label })));
-        let best = null;
-        fields.forEach(field => {
-          const hay = norm(field.text);
-          if (words.every(w => hay.includes(w)) && (!best || field.rank < best.rank)) best = field;
-        });
-        if (!best) {
-          const hay = norm(fields.map(f => f.text).join(' '));
-          if (words.every(w => hay.includes(w))) best = { rank: 4 };
+          .concat((app.cost || []).map((row, i) => ({ rank: 3, text: row.label, row: i })));
+        /* Πρώτα με τη σωστή ορθογραφία· μόνο αν δεν ταιριάξει, με την ανοχή, και πιο κάτω στη λίστα. */
+        for (const [words, spell, later] of [[exact, same, 0], [loose, fold, 10]]) {
+          const found = fields.filter(field => matches(field.text, words, spell));
+          if (found.length) {
+            const rank = Math.min(...found.map(field => field.rank));
+            /* Όταν ταιριάζουν μόνο πράξεις του πίνακα κόστους, κρατάμε όλες (για τα κουμπιά και τον χρωματισμό). */
+            hits.push({ app: app, cat: c, rank: rank + later, rows: rank === 3 ? found.map(field => field.row) : [] });
+            return;
+          }
+          if (matches(fields.map(field => field.text).join(' '), words, spell)) {
+            hits.push({ app: app, cat: c, rank: 4 + later, rows: [] });
+            return;
+          }
         }
-        if (best) hits.push({ app: app, cat: c, rank: best.rank, show: best.show });
       });
     });
     return hits.sort((a, b) => a.rank - b.rank);
@@ -725,8 +759,24 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     status.textContent = t().found(hits.length);
     const d = data();
     hits.forEach(hit => {
-      const sub = d.categories[hit.cat].title + (hit.show ? ' — ' + hit.show : '');
-      list.appendChild(pickButton(hit.app.name, sub, state.code === hit.app.code, () => openApp(hit.app.code)));
+      const title = d.categories[hit.cat].title;
+      const open = state.code === hit.app.code;
+      if (!hit.rows.length) {
+        list.appendChild(pickButton(hit.app.name, title, open, () => openApp(hit.app.code)));
+        return;
+      }
+      /* Κάθε πράξη του πίνακα κόστους που ταιριάζει έχει δικό της κουμπί: έως 3, μετά «+N ακόμη». */
+      const marks = { code: hit.app.code, rows: hit.rows };
+      const pressed = row => open && (state.marks ? state.marks.focus === row : row === hit.rows[0]);
+      hit.rows.slice(0, MAX_ROWS).forEach(row => {
+        list.appendChild(pickButton(hit.app.name, title + ' — ' + hit.app.cost[row].label, pressed(row),
+          () => openApp(hit.app.code, Object.assign({ focus: row }, marks))));
+      });
+      if (hit.rows.length > MAX_ROWS) {
+        const row = hit.rows[MAX_ROWS];
+        list.appendChild(pickButton(hit.app.name, title + ' — ' + t().moreRows(hit.rows.length - MAX_ROWS), pressed(row),
+          () => openApp(hit.app.code, Object.assign({ focus: row }, marks))));
+      }
     });
     list.hidden = false;
   }
@@ -824,8 +874,11 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       });
       const thead = el('thead'); thead.appendChild(head); table.appendChild(thead);
       const body = el('tbody');
-      rows.forEach(row => {
-        const tr = el('tr');
+      /* Οι πράξεις που βρήκε η αναζήτηση χρωματίζονται (μόνο στην οθόνη). */
+      const marks = state.marks && state.marks.code === app.code ? state.marks : null;
+      rows.forEach((row, i) => {
+        const tr = el('tr', marks && marks.rows.includes(i) ? 'hit' : '');
+        if (marks && marks.focus === i) tr.id = 'hitRow';
         tr.appendChild(el('td', 'c-label', row.label));
         tr.appendChild(el('td', 'c-price', money(row.price)));
         tr.appendChild(el('td', 'c-unit', row.unit || ''));
@@ -1031,7 +1084,8 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
 
   /* Η επιλεγμένη αίτηση ζει στο #RTxx της διεύθυνσης. Έτσι ο ίδιος κώδικας
      εξυπηρετεί το κλικ, το κουμπί «πίσω» και τον σύνδεσμο που στέλνουμε. */
-  function openApp(code) {
+  function openApp(code, marks) {
+    state.marks = marks || null;   // από την αναζήτηση: ποιες πράξεις του κόστους χρωματίζονται
     if (location.hash.slice(1).toUpperCase() === String(code).toUpperCase()) route(true);
     else location.hash = code;
   }
@@ -1040,8 +1094,15 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     const found = findApp(decodeURIComponent(location.hash.slice(1)));
     if (found) { state.cat = found.cat; state.code = found.app.code; }
     else state.code = null;
+    if (!found || (state.marks && state.marks.code !== found.app.code)) state.marks = null;
     renderCats(); renderApps(); renderSearch(); renderApp();
-    if (found && scroll) scrollTo($('appTitle'));
+    const hitRow = $('hitRow');
+    if (found && scroll && hitRow) {
+      /* Από την αναζήτηση: κύλιση στην πράξη που πάτησε ο πολίτης. */
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      hitRow.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+      $('appTitle').focus({ preventScroll: true });
+    } else if (found && scroll) scrollTo($('appTitle'));
   }
 
   /* ── Συνδέσεις ────────────────────────────────────────────────────── */
