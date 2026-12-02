@@ -90,6 +90,7 @@ window.DIKAIOLOGITIKA.de = {
     {
      "code": "RT32",
      "name": "Ausstellung eines Reisepasses für Minderjährige",
+     "keywords": ["Baby", "Neugeborenes", "Kind"],
      "warn": "Nur griechische Staatsangehörige (die im Register einer griechischen Gemeinde eingetragen sind) haben Anspruch auf die Ausstellung eines griechischen Reisepasses.",
      "intro": [
       {
@@ -519,6 +520,7 @@ window.DIKAIOLOGITIKA.de = {
     {
      "code": "RT42",
      "name": "Bescheinigung der nächsten Angehörigen",
+     "keywords": ["Erben", "Erbschaft", "Tod"],
      "warn": null,
      "intro": [
       {
@@ -804,6 +806,7 @@ window.DIKAIOLOGITIKA.de = {
     {
      "code": "RT53",
      "name": "Auszug aus dem Geburtseintrag",
+     "keywords": ["geboren", "Geburtsurkunde"],
      "warn": null,
      "intro": [],
      "docs": [
@@ -848,6 +851,7 @@ window.DIKAIOLOGITIKA.de = {
     {
      "code": "RT41",
      "name": "Auszug aus dem Sterbeeintrag",
+     "keywords": ["Tod", "gestorben", "verstorben", "Sterbeurkunde"],
      "warn": null,
      "intro": [],
      "docs": [
@@ -904,6 +908,7 @@ window.DIKAIOLOGITIKA.de = {
     {
      "code": "RT50",
      "name": "Überführung eines Leichnams",
+     "keywords": ["Beerdigung", "Bestattung", "Leiche", "Sarg", "Bestatter", "Rückführung", "Tod"],
      "warn": null,
      "intro": [],
      "docs": [
@@ -966,6 +971,7 @@ window.DIKAIOLOGITIKA.de = {
     {
      "code": "RT51",
      "name": "Überführung von Gebeinen",
+     "keywords": ["Exhumierung", "Beerdigung"],
      "warn": null,
      "intro": [
       {
@@ -997,6 +1003,7 @@ window.DIKAIOLOGITIKA.de = {
     {
      "code": "RT52",
      "name": "Überführung einer Urne",
+     "keywords": ["Einäscherung", "Asche", "Feuerbestattung", "Beerdigung"],
      "warn": null,
      "intro": [
       {
@@ -1049,6 +1056,7 @@ window.DIKAIOLOGITIKA.de = {
     {
      "code": "RT07",
      "name": "Geburtsanzeige",
+     "keywords": ["Baby", "geboren", "Neugeborenes", "Geburtsurkunde", "Kind"],
      "warn": null,
      "intro": [
       {
@@ -1142,6 +1150,7 @@ window.DIKAIOLOGITIKA.de = {
     {
      "code": "RT08",
      "name": "Sterbefallanzeige",
+     "keywords": ["Tod", "Todesfall", "gestorben", "verstorben", "Beerdigung", "Bestattung", "Sterbeurkunde"],
      "warn": null,
      "intro": [
       {

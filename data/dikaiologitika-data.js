@@ -92,6 +92,7 @@ window.DIKAIOLOGITIKA.el = {
     {
      "code": "RT32",
      "name": "Έκδοση διαβατηρίου ανηλίκων",
+     "keywords": ["μωρό", "νεογέννητο", "παιδί"],
      "warn": "Μόνο Έλληνες πολίτες (αυτοί που είναι εγγεγραμμένοι στα μητρώα κάποιου ελληνικού δήμου) έχουν δικαίωμα έκδοσης ελληνικού διαβατηρίου.",
      "intro": [
       {
@@ -521,6 +522,7 @@ window.DIKAIOLOGITIKA.el = {
     {
      "code": "RT42",
      "name": "Πιστοποιητικό εγγυτέρων συγγενών",
+     "keywords": ["κληρονόμοι", "κληρονομιά", "θάνατος"],
      "warn": null,
      "intro": [
       {
@@ -806,6 +808,7 @@ window.DIKAIOLOGITIKA.el = {
     {
      "code": "RT53",
      "name": "Απόσπασμα Ληξιαρχικής Πράξης Γέννησης",
+     "keywords": ["γεννήθηκε", "πιστοποιητικό γέννησης"],
      "warn": null,
      "intro": [],
      "docs": [
@@ -850,6 +853,7 @@ window.DIKAIOLOGITIKA.el = {
     {
      "code": "RT41",
      "name": "Απόσπασμα Ληξιαρχικής Πράξης Θανάτου",
+     "keywords": ["θάνατος", "πέθανε", "αποβίωση", "πιστοποιητικό θανάτου", "Sterbeurkunde"],
      "warn": null,
      "intro": [],
      "docs": [
@@ -906,6 +910,7 @@ window.DIKAIOLOGITIKA.el = {
     {
      "code": "RT50",
      "name": "Μεταφορά Σορού",
+     "keywords": ["κηδεία", "ταφή", "αποστολή", "επαναπατρισμός", "νεκρός", "φέρετρο", "γραφείο τελετών"],
      "warn": null,
      "intro": [],
      "docs": [
@@ -968,6 +973,7 @@ window.DIKAIOLOGITIKA.el = {
     {
      "code": "RT51",
      "name": "Μεταφορά οστών",
+     "keywords": ["εκταφή", "ανακομιδή", "κηδεία", "ταφή"],
      "warn": null,
      "intro": [
       {
@@ -999,6 +1005,7 @@ window.DIKAIOLOGITIKA.el = {
     {
      "code": "RT52",
      "name": "Μεταφορά τέφρας",
+     "keywords": ["αποτέφρωση", "στάχτη", "τεφροδόχος", "κηδεία"],
      "warn": null,
      "intro": [
       {
@@ -1051,6 +1058,7 @@ window.DIKAIOLOGITIKA.el = {
     {
      "code": "RT07",
      "name": "Δήλωση γέννησης",
+     "keywords": ["γέννηση", "γεννήθηκε", "μωρό", "νεογέννητο", "τοκετός", "γέννα", "Geburtsurkunde"],
      "warn": null,
      "intro": [
       {
@@ -1144,6 +1152,7 @@ window.DIKAIOLOGITIKA.el = {
     {
      "code": "RT08",
      "name": "Δήλωση θανάτου",
+     "keywords": ["θάνατος", "πέθανε", "απεβίωσε", "αποβίωση", "νεκρός", "κηδεία", "ταφή", "Sterbeurkunde"],
      "warn": null,
      "intro": [
       {
@@ -1342,6 +1351,7 @@ window.DIKAIOLOGITIKA.el = {
     {
      "code": "RT30",
      "name": "Κτήση Ελληνικής Ιθαγένειας με δήλωση λόγω γέννησης από Ελληνίδα",
+     "keywords": ["μητέρα"],
      "warn": null,
      "intro": [
       {
@@ -1436,6 +1446,7 @@ window.DIKAIOLOGITIKA.el = {
     {
      "code": "RT40",
      "name": "Κτήση Ελληνικής Ιθαγένειας με δήλωση λόγω γέννησης από Έλληνα",
+     "keywords": ["πατέρα"],
      "warn": null,
      "intro": [
       {
