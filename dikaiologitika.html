@@ -507,6 +507,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       found: n => n === 1 ? 'Βρέθηκε 1 αίτηση:' : 'Βρέθηκαν ' + n + ' αιτήσεις:',
       notFound: q => 'Δεν βρέθηκε αίτηση για «' + q + '». Δοκιμάστε άλλη λέξη ή πατήστε «Καθαρισμός» και διαλέξτε κατηγορία.',
       moreRows: n => n === 1 ? '+1 ακόμη πράξη' : '+' + n + ' ακόμη πράξεις',
+      maybe: q => 'Δεν βρέθηκε αίτηση με όλες τις λέξεις «' + q + '». Ίσως εννοείτε:',
       step1: 'Διαλέξτε κατηγορία',
       step2: 'Διαλέξτε αίτηση',
       step2Empty: 'Διαλέξτε πρώτα μια κατηγορία.',
@@ -556,6 +557,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       found: n => n === 1 ? '1 Antrag gefunden:' : n + ' Anträge gefunden:',
       notFound: q => 'Kein Antrag zu „' + q + '“ gefunden. Versuchen Sie ein anderes Wort oder klicken Sie auf „Zurücksetzen“ und wählen Sie eine Kategorie.',
       moreRows: n => n === 1 ? '+1 weiterer Vorgang' : '+' + n + ' weitere Vorgänge',
+      maybe: q => 'Kein Antrag mit allen Wörtern „' + q + '“ gefunden. Meinten Sie vielleicht:',
       step1: 'Kategorie wählen',
       step2: 'Antrag wählen',
       step2Empty: 'Wählen Sie zuerst eine Kategorie.',
@@ -705,6 +707,37 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     return hits.sort((a, b) => a.rank - b.rank);
   }
 
+  /* «Ίσως εννοείτε» (2/12/2026): όταν καμία αίτηση δεν έχει όλες τις λέξεις μιας φράσης
+     (π.χ. «πέθανε ο πατέρας μου»), δείχνουμε όσες έχουν τις περισσότερες. Δεν μετρούν
+     οι πολύ κοινές λέξεις (χωρίς τόνους), οι λέξεις κάτω των 3 γραμμάτων και όσες
+     βρίσκονται σε πάνω από το 1/4 των αιτήσεων. */
+  const COMMON = new Set(('ο η το οι τα του τησ των τον την στο στη στην στον στα στισ στουσ σε με για και να θα δεν ' +
+    'μου σου μασ σασ τουσ ειναι ειμαι θελω χρειαζομαι πρεπει πωσ τι που οτι αν απο ενα μια εναν ελλαδα ελλαδοσ ' +
+    'der die das den dem des ein eine einen einem mein meine meinen meinem ich ist sind fur mit und in im nach von zu ' +
+    'bei aus wie was brauche mochte griechenland').split(' '));
+  function searchPartial(query) {
+    const d = data();
+    const all = norm(query).split(/[^a-zα-ω0-9]+/).filter(Boolean);
+    const rest = all.filter(word => !COMMON.has(word)).join(' ');
+    const exact = stems(rest, same);
+    const loose = stems(rest, fold);
+    if (!d || all.length < 2 || !loose.length) return [];
+    const apps = [];
+    d.categories.forEach((cat, c) => cat.apps.forEach(app => {
+      apps.push({ app: app, cat: c, text: [app.name, (app.keywords || []).join(' '), cat.title].concat((app.cost || []).map(row => row.label)).join(' ') });
+    }));
+    const counts = apps.map(() => 0);
+    loose.forEach((word, i) => {
+      if (word.length < 3) return;
+      const found = apps.map(entry => matches(entry.text, [exact[i]], same) || matches(entry.text, [word], fold));
+      if (found.filter(Boolean).length > apps.length / 4) return;
+      found.forEach((yes, j) => { if (yes) counts[j]++; });
+    });
+    const best = Math.max(0, ...counts);
+    if (!best) return [];
+    return apps.filter((entry, j) => counts[j] === best).map(entry => ({ app: entry.app, cat: entry.cat, rank: 0, rows: [] }));
+  }
+
   /* ── Κουμπιά επιλογής ─────────────────────────────────────────────── */
   function pickButton(title, sub, pressed, onClick) {
     const li = el('li');
@@ -755,10 +788,11 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     status.hidden = !active;
     if (!active) return;
     const hits = search(query);
-    if (!hits.length) { status.textContent = t().notFound(query); return; }
-    status.textContent = t().found(hits.length);
+    const maybe = hits.length ? [] : searchPartial(query);
+    if (!hits.length && !maybe.length) { status.textContent = t().notFound(query); return; }
+    status.textContent = hits.length ? t().found(hits.length) : t().maybe(query);
     const d = data();
-    hits.forEach(hit => {
+    (hits.length ? hits : maybe).forEach(hit => {
       const title = d.categories[hit.cat].title;
       const open = state.code === hit.app.code;
       if (!hit.rows.length) {
