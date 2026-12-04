@@ -682,30 +682,92 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       return word;
     });
   }
+  /* Συνώνυμα (4/12/2026): λέξεις με ίδια σημασία, ώστε π.χ. το «μονίμου κατοίκου» να βρίσκει και
+     τη «Μονίμου διαμονής». Κάθε γραμμή είναι μία ομάδα· η λέξη της αναζήτησης ψάχνεται και με
+     τις άλλες λέξεις της ομάδας της. Ό,τι βρίσκεται μόνο έτσι μπαίνει πιο κάτω στη λίστα.
+     Γράφονται όπως τις γράφει ο κόσμος· τόνοι, κεφαλαία και καταλήξεις δεν μετρούν. */
+  const SYNONYMS = {
+    el: [
+      'κάτοικος κατοίκου κατοικία κατοικώ κατοικεί διαμονή διαμονής διαμένω διαμένει',
+      'πιστοποιητικό βεβαίωση',
+      'ιθαγένεια υπηκοότητα υπήκοος',
+      'πληρεξούσιο εξουσιοδότηση',
+      'στράτευση στρατολογία στρατός θητεία',
+      'τέκνο ανήλικος παιδί παιδιά',
+      'επικύρωση θεώρηση γνήσιο',
+      'απώλεια έχασα χάθηκε χαμένο',
+      'κλοπή κλάπηκε έκλεψαν',
+      'αντίγραφο φωτοαντίγραφο φωτοτυπία',
+      'θάνατος αποβίωση εκλιπών θανών πέθανε απεβίωσε',
+      'μετοίκηση μετοικεσία μετακόμιση επαναπατρισμός',
+      'ανανέωση αντικατάσταση έληξε ληγμένο'
+    ],
+    de: [
+      'Wohnsitz Wohnort wohnhaft wohnen Aufenthalt',
+      'Bescheinigung Nachweis',
+      'Staatsangehörigkeit Staatsbürgerschaft',
+      'Vollmacht Bevollmächtigung',
+      'Wehrdienst Wehrbehörde Militär Militärdienst',
+      'Kind Kinder minderjährig',
+      'Beglaubigung beglaubigt Legalisation',
+      'Verlust verloren',
+      'Diebstahl gestohlen',
+      'Kopie Abschrift Fotokopie',
+      'Tod Todesfall verstorben gestorben',
+      'Übersiedlung Umzug Rückkehr',
+      'Erneuerung erneuern Ersatz abgelaufen verlängern'
+    ]
+  };
+  /* Κάθε λέξη της αναζήτησης που ανήκει σε ομάδα γίνεται λίστα από ρίζες· αρκεί να ταιριάξει μία.
+     Ανήκει σε ομάδα όταν είναι η ίδια ρίζα, ή η ρίζα με έως 2 γράμματα ακόμη (κατάληξη), ή η αρχή
+     της (5+ γράμματα, όσο γράφει ο πολίτης). Έτσι το «απολυτήριο» δεν μπαίνει στην «απώλεια»
+     ούτε το «κάτι» στον «κάτοικο». */
+  function synonyms(words) {
+    const groups = (SYNONYMS[state.lang] || []).map(line => stems(line, fold));
+    return words.map(word => {
+      if (word.length < 4) return word;
+      const group = groups.find(g => g.some(m => (word.startsWith(m) && word.length - m.length <= 2) ||
+        (word.length >= 5 && m.startsWith(word))));
+      return group ? [word].concat(group) : word;
+    });
+  }
   function matches(text, words, spell) {
     const hay = ' ' + spell(norm(text)).split(/[^a-zα-ω0-9]+/).join(' ');
-    return words.every(word => hay.includes(/^[a-z]{4,}$/.test(word) ? word : ' ' + word));
+    return words.every(word => [].concat(word).some(alt => hay.includes(/^[a-z]{4,}$/.test(alt) ? alt : ' ' + alt)));
   }
   function search(query) {
     const d = data();
     const exact = stems(query, same);
     const loose = stems(query, fold);
+    const syn = synonyms(loose);
     if (!d || !loose.length) return [];
     const hits = [];
     d.categories.forEach((cat, c) => {
       cat.apps.forEach(app => {
         const fields = [{ rank: 0, text: app.name }, { rank: 1, text: (app.keywords || []).join(' ') }, { rank: 2, text: cat.title }]
           .concat((app.cost || []).map((row, i) => ({ rank: 3, text: row.label, row: i })));
-        /* Πρώτα με τη σωστή ορθογραφία· μόνο αν δεν ταιριάξει, με την ανοχή, και πιο κάτω στη λίστα. */
-        for (const [words, spell, later] of [[exact, same, 0], [loose, fold, 10]]) {
-          const found = fields.filter(field => matches(field.text, words, spell));
+        /* Πρώτα με τη σωστή ορθογραφία· μόνο αν δεν ταιριάξει, με την ανοχή, και πιο κάτω στη λίστα·
+           τελευταία με τα συνώνυμα, ακόμη πιο κάτω. */
+        for (const [words, spell, later] of [[exact, same, 0], [loose, fold, 10], [syn, fold, 20]]) {
+          /* Με τα συνώνυμα δεν μετρά ο τίτλος της κατηγορίας: αλλιώς το «βεβαίωση» θα έφερνε
+             όλη την κατηγορία «Διοικητικά – Πιστοποιητικά». */
+          const pool = words === syn ? fields.filter(field => field.rank !== 2) : fields;
+          const found = pool.filter(field => matches(field.text, words, spell));
           if (found.length) {
             const rank = Math.min(...found.map(field => field.rank));
-            /* Όταν ταιριάζουν μόνο πράξεις του πίνακα κόστους, κρατάμε όλες (για τα κουμπιά και τον χρωματισμό). */
-            hits.push({ app: app, cat: c, rank: rank + later, rows: rank === 3 ? found.map(field => field.row) : [] });
+            /* Όταν ταιριάζουν μόνο πράξεις του πίνακα κόστους, κρατάμε όλες (για τα κουμπιά και τον χρωματισμό).
+               Μετά από αυτές, όσες πράξεις βρίσκονται μόνο με τα συνώνυμα (π.χ. «Μονίμου διαμονής»). */
+            const rows = rank === 3 ? found.map(field => field.row) : [];
+            if (rank === 3 && words !== syn) {
+              fields.forEach(field => {
+                if (field.rank === 3 && !rows.includes(field.row) && matches(field.text, syn, fold) &&
+                  !matches(field.text, loose, fold)) rows.push(field.row);
+              });
+            }
+            hits.push({ app: app, cat: c, rank: rank + later, rows: rows });
             return;
           }
-          if (matches(fields.map(field => field.text).join(' '), words, spell)) {
+          if (matches(pool.map(field => field.text).join(' '), words, spell)) {
             hits.push({ app: app, cat: c, rank: 4 + later, rows: [] });
             return;
           }
@@ -729,6 +791,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     const rest = all.filter(word => !COMMON.has(word)).join(' ');
     const exact = stems(rest, same);
     const loose = stems(rest, fold);
+    const syn = synonyms(loose);
     if (!d || all.length < 2 || !loose.length) return [];
     const apps = [];
     d.categories.forEach((cat, c) => cat.apps.forEach(app => {
@@ -737,9 +800,11 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     const counts = apps.map(() => 0);
     loose.forEach((word, i) => {
       if (word.length < 3) return;
-      const found = apps.map(entry => matches(entry.text, [exact[i]], same) || matches(entry.text, [word], fold));
+      /* Λέξη που ταιριάζει μόνο μέσω συνωνύμου μετρά μισή, ώστε να μην εκτοπίζει τις ακριβείς. */
+      const found = apps.map(entry => matches(entry.text, [exact[i]], same) || matches(entry.text, [word], fold) ? 1 :
+        matches(entry.text, [syn[i]], fold) ? 0.5 : 0);
       if (found.filter(Boolean).length > apps.length / 4) return;
-      found.forEach((yes, j) => { if (yes) counts[j]++; });
+      found.forEach((yes, j) => { counts[j] += yes; });
     });
     const best = Math.max(0, ...counts);
     if (!best) return [];
