@@ -431,7 +431,7 @@ hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 1.3
   /* Το απαλό μπλε #e8f0f8 μόνο στους τίτλους ενοτήτων. Σημειώσεις: κρεμ. Βοηθητικά (λεζάντες, hover, πίνακες): γκρι. */
   .info-box { background: #fbf7ee; border-left-color: #c9a95c; }
   /* Μέντα = «εδώ διαλέγετε / ψάχνετε» (κουμπιά επιλογής, αναζήτηση, περιεχόμενα). */
-  .guide-toc { background: #ecfdf5; border-color: #34d399; }
+  .guide-toc { background: #eef6f8; border-color: #0e7490; }   /* κυανό, όπως οι τίτλοι των ενοτήτων (4/12, επιλογή Κώστα «Α»· πριν: μέντα) */
   .guide-toc ol { flex-direction: column; gap: 0; }   /* κάθετα περιεχόμενα (1/12) */
   .guide-toc a { padding: 3px 0; }
   .guide-toc { max-width: 32rem; margin-left: auto; margin-right: auto; }   /* περίπου το μισό πλάτος, στο κέντρο (1/12) */
@@ -441,6 +441,15 @@ hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 1.3
   .screenshot-caption { background: #f3f4f6; }
   #zoomTranslation { background: #f3f4f6; }
   .print-btn:hover { background: #f3f4f6; }
+  /* Εκτύπωση (4/12/2026): καρτελάκι κάτω από τα «Περιεχόμενα», αντί για πάνω δεξιά. Το κουμπί
+     το μεταφέρει εκεί ο κώδικας της γλώσσας· χωρίς JavaScript μένει στη θέση του. Η υπόδειξη
+     για το PDF είναι στο title του κουμπιού. */
+  .print-hint { display: none; }
+  .guide-toc { position: relative; margin-bottom: 44px; }
+  .guide-toc .print-btn { position: absolute; top: auto; right: auto; left: 50%; bottom: 0; transform: translate(-50%, 100%); margin: 0; min-height: 34px; max-width: none; padding: 5px 14px 6px; background: #fff; border: 1px solid #0e7490; border-top: none; border-radius: 0 0 10px 10px; box-shadow: none; font-size: .82rem; color: #0e7490; white-space: nowrap; }
+  .guide-toc .print-btn:hover { background: #e0eff3; }
+  /* Και στο τέλος, μέσα στο «Επόμενο βήμα»: απλός σύνδεσμος. */
+  .print-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; background: none; border: 0; font: inherit; color: #003476; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 }
 </style>
 </head>
@@ -825,6 +834,9 @@ const SHOTS_DE = {
     });
     printButton.querySelector('span').textContent = words[lang].print;
     printButton.title = words[lang].printHint;
+    /* Το κουμπί εκτύπωσης κάθεται κάτω από τα «Περιεχόμενα» της ενεργής γλώσσας (4/12). */
+    const toc = document.querySelector('#pane-' + lang + ' .guide-toc');
+    if (toc) toc.appendChild(printButton);
     document.querySelector('.print-hint').textContent = words[lang].printHint;
     document.getElementById('zoomClose').textContent = words[lang].close;
     zoomScroll.setAttribute('aria-label', words[lang].scroll);
@@ -972,8 +984,8 @@ const SHOTS_DE = {
 (function () {
   'use strict';
   const TEXT = {
-    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε την Προξενική σας Αρχή', findSub: 'και μεταβείτε στο αντίστοιχο e-proxeneio', other: 'Άλλη προξενική αρχή;', map: 'Βρείτε την προξενική σας αρχή', tipsLead: 'Πριν την υποβολή:', tips: 'Για να μην καθυστερήσει η αίτησή σας' },
-    de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat', findSub: 'und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat', tipsLead: 'Vor dem Einreichen:', tips: 'Damit sich Ihr Antrag nicht verzögert' }
+    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε την Προξενική σας Αρχή', findSub: 'και μεταβείτε στο αντίστοιχο e-proxeneio', other: 'Άλλη προξενική αρχή;', map: 'Βρείτε την προξενική σας αρχή', tipsLead: 'Πριν την υποβολή:', tips: 'Για να μην καθυστερήσει η αίτησή σας', keepLead: 'Κρατήστε τον οδηγό:', keep: 'Εκτύπωση / Αποθήκευση ως PDF' },
+    de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat', findSub: 'und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat', tipsLead: 'Vor dem Einreichen:', tips: 'Damit sich Ihr Antrag nicht verzögert', keepLead: 'Anleitung aufbewahren:', keep: 'Drucken / Als PDF speichern' }
   };
   let key = null;
   try {
@@ -1015,6 +1027,12 @@ const SHOTS_DE = {
     }
     const tips = add(box, 'p', w.tipsLead + ' ');
     add(tips, 'a', w.tips).href = 'kathysterisi.html?lang=' + lang + (key ? '&c=' + consulateSlug(key) : '');
+    /* Εκτύπωση και στο τέλος (4/12): πατά το ίδιο κουμπί με τα «Περιεχόμενα». */
+    const keep = add(box, 'p', w.keepLead + ' ');
+    const print = add(keep, 'button', w.keep);
+    print.type = 'button';
+    print.className = 'print-link';
+    print.addEventListener('click', () => document.querySelector('.print-btn').click());
     box.hidden = false;
   });
 })();

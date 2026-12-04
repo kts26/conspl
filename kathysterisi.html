@@ -161,7 +161,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   .next-eprox:hover { background: #15652f; }
   /* Το απαλό μπλε #e8f0f8 μόνο στους τίτλους ενοτήτων. Σημειώσεις: κρεμ. Βοηθητικά (λεζάντες, hover, πίνακες): γκρι. */
   /* Μέντα = «εδώ διαλέγετε / ψάχνετε» (κουμπιά επιλογής, αναζήτηση, περιεχόμενα). */
-  .guide-toc { background: #ecfdf5; border-color: #34d399; }
+  .guide-toc { background: #eef6f8; border-color: #0e7490; }   /* κυανό, όπως οι τίτλοι των ενοτήτων (4/12, επιλογή Κώστα «Α»· πριν: μέντα) */
   .guide-toc ol { flex-direction: column; gap: 0; }   /* κάθετα περιεχόμενα (1/12) */
   .guide-toc a { padding: 3px 0; }
   .guide-toc { max-width: 32rem; margin-left: auto; margin-right: auto; }   /* περίπου το μισό πλάτος, στο κέντρο (1/12) */
@@ -171,6 +171,13 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   .screenshot-caption { background: #f3f4f6; }
   .scope-all { background: #fff; }
   .print-btn:hover { background: #f3f4f6; }
+  /* Εκτύπωση (4/12/2026): καρτελάκι κάτω από τα «Περιεχόμενα», αντί για πάνω δεξιά (όπως στον οδηγό).
+     Το κουμπί το μεταφέρει εκεί ο κώδικας της γλώσσας· χωρίς JavaScript μένει στη θέση του. */
+  .guide-toc { position: relative; margin-bottom: 44px; }
+  .guide-toc .print-btn { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 100%); margin: 0; min-height: 34px; max-width: none; padding: 5px 14px 6px; background: #fff; border: 1px solid #0e7490; border-top: none; border-radius: 0 0 10px 10px; box-shadow: none; font-size: .82rem; color: #0e7490; white-space: nowrap; }
+  .guide-toc .print-btn:hover { background: #e0eff3; }
+  /* Και στο τέλος, μέσα στο «Επόμενο βήμα»: απλός σύνδεσμος. */
+  .print-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; background: none; border: 0; font: inherit; color: #003476; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 }
 </style>
 </head>
@@ -404,6 +411,9 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     });
     printButton.querySelector('span').textContent = PRINT[lang].label;
     printButton.title = PRINT[lang].hint;
+    /* Το κουμπί εκτύπωσης κάθεται κάτω από τα «Περιεχόμενα» της ενεργής γλώσσας (4/12). */
+    const toc = document.querySelector('#pane-' + lang + ' .guide-toc');
+    if (toc) toc.appendChild(printButton);
     try { localStorage.setItem(LANG_KEY, lang); } catch (_) { /* file/private mode */ }
     try {
       const url = new URL(location.href);
@@ -440,8 +450,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 (function () {
   'use strict';
   const TEXT = {
-    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε την Προξενική σας Αρχή', findSub: 'και μεταβείτε στο αντίστοιχο e-proxeneio', other: 'Άλλη προξενική αρχή;', map: 'Βρείτε την προξενική σας αρχή' },
-    de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat', findSub: 'und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat' }
+    el: { lead: 'Επόμενο βήμα:', eprox: 'Μετάβαση στο e-proxeneio', find: 'Βρείτε την Προξενική σας Αρχή', findSub: 'και μεταβείτε στο αντίστοιχο e-proxeneio', other: 'Άλλη προξενική αρχή;', map: 'Βρείτε την προξενική σας αρχή', keepLead: 'Κρατήστε τη σελίδα:', keep: 'Εκτύπωση / Αποθήκευση ως PDF' },
+    de: { lead: 'Nächster Schritt:', eprox: 'Weiter zu e-proxeneio', find: 'Finden Sie Ihr Konsulat', findSub: 'und wechseln Sie zu dessen e-proxeneio', other: 'Anderes Konsulat?', map: 'Finden Sie Ihr Konsulat', keepLead: 'Seite aufbewahren:', keep: 'Drucken / Als PDF speichern' }
   };
   let key = null;
   try {
@@ -484,6 +494,12 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
       add(button, 'strong', w.find);
       add(button, 'small', w.findSub);
     }
+    /* Εκτύπωση και στο τέλος (4/12): πατά το ίδιο κουμπί με τα «Περιεχόμενα». */
+    const keep = add(box, 'p', w.keepLead + ' ');
+    const print = add(keep, 'button', w.keep);
+    print.type = 'button';
+    print.className = 'print-link';
+    print.addEventListener('click', () => document.querySelector('.print-btn').click());
     box.hidden = false;
   });
 })();

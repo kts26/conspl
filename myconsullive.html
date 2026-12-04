@@ -135,6 +135,12 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   .step-text strong { color: inherit; }
   /* Το απαλό μπλε #e8f0f8 μόνο στους τίτλους ενοτήτων. Σημειώσεις: κρεμ. Βοηθητικά (λεζάντες, hover, πίνακες): γκρι. */
   .print-btn:hover { background: #f3f4f6; }
+  /* Εκτύπωση (4/12/2026): διακριτικό κουμπί στο κέντρο, κάτω από την εισαγωγή, αντί για πάνω δεξιά.
+     Το κουμπί το μεταφέρει εκεί ο κώδικας της γλώσσας· χωρίς JavaScript μένει στη θέση του. */
+  .lang-pane > .print-btn { margin: 14px auto 0; min-height: 34px; max-width: none; padding: 5px 14px 6px; border-radius: 999px; box-shadow: none; font-size: .82rem; }
+  /* Και στο τέλος, στο πλαίσιο επιστροφής: απλός σύνδεσμος. */
+  .back .keep { display: block; margin-top: 8px; }
+  .print-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; background: none; border: 0; font: inherit; color: #003476; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 }
 </style>
 </head>
@@ -259,6 +265,22 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   };
   printButton.addEventListener('click', () => window.print());
 
+  /* Εκτύπωση και στο τέλος (4/12): στο πλαίσιο επιστροφής, πατά το ίδιο κουμπί. */
+  const KEEP = { el: 'Κρατήστε τη σελίδα:', de: 'Seite aufbewahren:' };
+  document.querySelectorAll('.back').forEach(box => {
+    const lang = box.closest('.lang-pane').lang === 'de' ? 'de' : 'el';
+    const keep = document.createElement('span');
+    keep.className = 'keep';
+    keep.textContent = KEEP[lang] + ' ';
+    const print = document.createElement('button');
+    print.type = 'button';
+    print.className = 'print-link';
+    print.textContent = PRINT[lang].label;
+    print.addEventListener('click', () => printButton.click());
+    keep.appendChild(print);
+    box.appendChild(keep);
+  });
+
   function setLanguage(value, focusTab) {
     const lang = value === 'de' ? 'de' : 'el';
     document.documentElement.lang = lang;
@@ -276,6 +298,9 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     });
     printButton.querySelector('span').textContent = PRINT[lang].label;
     printButton.title = PRINT[lang].hint;
+    /* Το κουμπί εκτύπωσης κάθεται κάτω από την εισαγωγή της ενεργής γλώσσας (4/12). */
+    const lead = document.querySelector('#pane-' + lang + ' .lead');
+    if (lead) lead.after(printButton);
     try { localStorage.setItem(LANG_KEY, lang); } catch (_) { /* file/private mode */ }
     try {
       const url = new URL(location.href);
