@@ -392,6 +392,14 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     .cost-table tr.hit td:first-child { box-shadow: none; }
   }
 }
+/* Η γραμμή «Ελληνικές Προξενικές Αρχές στη Γερμανία» της κεφαλίδας οδηγεί στην αρχική (4/12/2026).
+   Το χρώμα μένει της γραμμής, και στην εκτύπωση. */
+.doc-header .subtitle a { color: inherit; }
+@media screen {
+  .doc-header .subtitle a { text-decoration: underline dotted; text-underline-offset: 3px; }
+  .doc-header .subtitle:hover { opacity: 1; }
+  .doc-header .subtitle a:hover { text-decoration-style: solid; }
+}
 </style>
 </head>
 <body>
@@ -401,7 +409,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     <div class="site-label">e-proxeneio.mfa.gr/ypex</div>
     <h1>Δείτε τα δικαιολογητικά που χρειάζεστε<br>
     <span lang="de">Welche Unterlagen Sie benötigen</span></h1>
-    <div class="subtitle">Ελληνικές Προξενικές Αρχές στη Γερμανία &nbsp;·&nbsp; Griechische Konsulate in Deutschland</div>
+    <div class="subtitle"><a data-home href="index.html?lang=el">Ελληνικές Προξενικές Αρχές στη Γερμανία &nbsp;·&nbsp; Griechische Konsulate in Deutschland</a></div>
   </div>
 </div>
 
@@ -1168,6 +1176,25 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
   }
   setLanguage(initial);
   if (data()) route(!!location.hash);
+})();
+</script>
+<script>
+/* Σύνδεσμος της κεφαλίδας προς την αρχική (4/12/2026): στη γλώσσα που διαβάζει ο πολίτης
+   και, αν είναι γνωστή, με την προξενική του αρχή (?c=), όπως το «πίσω» του browser. */
+(function () {
+  'use strict';
+  const links = document.querySelectorAll('a[data-home]');
+  function update() {
+    const lang = document.documentElement.lang === 'de' ? 'de' : 'el';
+    let c = null;
+    try { c = new URLSearchParams(location.search).get('c'); } catch (_) { /* χωρίς προξενική αρχή */ }
+    links.forEach(a => {
+      a.href = 'index.html?lang=' + lang + (c && /^[a-z-]+$/.test(c) ? '&c=' + c : '');
+      a.title = lang === 'de' ? 'Startseite' : 'Αρχική σελίδα';
+    });
+  }
+  update();
+  new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 </script>
 </body>

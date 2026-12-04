@@ -179,6 +179,14 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   /* Και στο τέλος, μέσα στο «Επόμενο βήμα»: απλός σύνδεσμος. */
   .print-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; background: none; border: 0; font: inherit; color: #003476; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 }
+/* Η γραμμή «Ελληνικές Προξενικές Αρχές στη Γερμανία» της κεφαλίδας οδηγεί στην αρχική (4/12/2026).
+   Το χρώμα μένει της γραμμής, και στην εκτύπωση. */
+.doc-header .subtitle a { color: inherit; }
+@media screen {
+  .doc-header .subtitle a { text-decoration: underline dotted; text-underline-offset: 3px; }
+  .doc-header .subtitle:hover { opacity: 1; }
+  .doc-header .subtitle a:hover { text-decoration-style: solid; }
+}
 </style>
 </head>
 <body>
@@ -193,7 +201,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     <div class="site-label">e-proxeneio.mfa.gr/ypex</div>
     <h1>Για να μην καθυστερήσει η αίτησή σας<br>
     <span lang="de">Damit sich Ihr Antrag nicht verzögert</span></h1>
-    <div class="subtitle">Ελληνικές Προξενικές Αρχές στη Γερμανία &nbsp;·&nbsp; Griechische Konsulate in Deutschland</div>
+    <div class="subtitle"><a data-home href="index.html?lang=el">Ελληνικές Προξενικές Αρχές στη Γερμανία &nbsp;·&nbsp; Griechische Konsulate in Deutschland</a></div>
   </div>
 </div>
 
@@ -502,6 +510,25 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     print.addEventListener('click', () => document.querySelector('.print-btn').click());
     box.hidden = false;
   });
+})();
+</script>
+<script>
+/* Σύνδεσμος της κεφαλίδας προς την αρχική (4/12/2026): στη γλώσσα που διαβάζει ο πολίτης
+   και, αν είναι γνωστή, με την προξενική του αρχή (?c=), όπως το «πίσω» του browser. */
+(function () {
+  'use strict';
+  const links = document.querySelectorAll('a[data-home]');
+  function update() {
+    const lang = document.documentElement.lang === 'de' ? 'de' : 'el';
+    let c = null;
+    try { c = new URLSearchParams(location.search).get('c'); } catch (_) { /* χωρίς προξενική αρχή */ }
+    links.forEach(a => {
+      a.href = 'index.html?lang=' + lang + (c && /^[a-z-]+$/.test(c) ? '&c=' + c : '');
+      a.title = lang === 'de' ? 'Startseite' : 'Αρχική σελίδα';
+    });
+  }
+  update();
+  new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 </script>
 </body>
