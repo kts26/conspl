@@ -86,6 +86,7 @@ data/
   dikaiologitika-data-de.js         δικαιολογητικά και κόστος (γερμανικά)
 lib/
   leaflet.js, leaflet.css           Leaflet 1.9.4 (χάρτης)
+  LICENSE-leaflet.txt               άδεια του Leaflet (BSD-2-Clause)
 img/
   odigos/                           εικόνες του οδηγού (EL/DE)
   kathysterisi/                     εικόνα της σελίδας kathysterisi
@@ -134,7 +135,7 @@ files/
 | Ταχυδρομικοί κώδικες, κρατίδια, πόλεις (`data/plz-data.js`) | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) μέσω [OpenPLZ API](https://github.com/openpotato/openplzapi.data) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | Αναφορά της πηγής· όποια βάση προκύπτει από τα δεδομένα διατίθεται κι αυτή με ODbL (share-alike) | Σημείωση στο κάτω μέρος της αρχικής· ο πίνακας ΤΚ δηλώνεται ρητά ως ODbL |
 | Συμπληρωματικά δεδομένα ΤΚ (στο ίδιο αρχείο) | [GeoNames](https://www.geonames.org) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Αναφορά της πηγής και της άδειας | Σημείωση στο κάτω μέρος της αρχικής |
 | Όρια κρατιδίων (`data/bundeslaender.js`) | © GeoBasis-DE / [BKG](https://www.bkg.bund.de) (2026) | [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0) | Αναφορά του φορέα και της άδειας, και ένδειξη ότι τα δεδομένα τροποποιήθηκαν | Σημείωση στο κάτω μέρος της αρχικής, με «Daten verändert» |
-| Βιβλιοθήκη χάρτη (`lib/leaflet.*`) | [Leaflet](https://leafletjs.com) 1.9.4, © 2010–2023 Vladimir Agafonkin, © 2010–2011 CloudMade | [BSD-2-Clause](https://github.com/Leaflet/Leaflet/blob/main/LICENSE) | Διατήρηση της σημείωσης πνευματικών δικαιωμάτων και της άδειας | Σημείωση στην αρχή του `lib/leaflet.js` |
+| Βιβλιοθήκη χάρτη (`lib/leaflet.*`) | [Leaflet](https://leafletjs.com) 1.9.4, © 2010–2023 Volodymyr Agafonkin, © 2010–2011 CloudMade | [BSD-2-Clause](https://github.com/Leaflet/Leaflet/blob/main/LICENSE) | Διατήρηση της σημείωσης πνευματικών δικαιωμάτων και της άδειας | Σημείωση στην αρχή του `lib/leaflet.js` και πλήρες κείμενο της άδειας στο `lib/LICENSE-leaflet.txt` |
 | Δικαιολογητικά και κόστος (`data/dikaiologitika-data*.js`) | Αιτήσεις της πλατφόρμας e-proxeneio (ΥΠΕΞ) | — | — | Το κείμενο της πλατφόρμας μένει ως έχει· η γερμανική εκδοχή είναι μετάφραση του ελληνικού |
 | Εικόνες του οδηγού (`img/odigos/`) | Στιγμιότυπα της πλατφόρμας e-proxeneio | — | — | — |
 | Αρμοδιότητες προξενικών αρχών | [Επίσημες προξενικές περιφέρειες (ΥΠΕΞ)](https://www.mfa.gr/germany/eservices/consulates/) | — | — | Αντιπαραβολή 06/11/2026, σημείωση στην αρχική |
