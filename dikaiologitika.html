@@ -250,6 +250,8 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
 .d-link { margin-top: 0.35rem; font-size: 0.9rem; overflow-wrap: anywhere; }
 .chk { display: none; }
 .req-note { margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+/* Πότε ελέγχθηκαν τα δικαιολογητικά· ισχύει το e-proxeneio (7/12/2026). Τυπώνεται. */
+.fresh-note { margin: 0 0 0.9rem; padding: 0.1rem 0 0.1rem 0.75rem; border-left: 3px solid #8a97a6; font-size: 0.9rem; color: #333; }
 
 .cost-table td.c-price { white-space: nowrap; font-weight: 700; text-align: right; width: 7rem; font-variant-numeric: tabular-nums; }
 .cost-table th.c-price { text-align: right; }
@@ -352,6 +354,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
   .d-notes { color: #000; font-size: 9.5pt; }
   .d-link { font-size: 9pt; }
   .req-note { color: #000; font-size: 8.5pt; }
+  .fresh-note { color: #000; font-size: 9pt; border-left: 2pt solid #000; break-inside: avoid; page-break-inside: avoid; }
   .d-link a::after { content: " — " attr(href); }
   .print-url { display: block; margin-top: 0.5cm; font-size: 8.5pt; color: #444; overflow-wrap: anywhere; }
   .doc-footer { border-top: 1pt solid #000; margin-top: 0.4cm; padding-top: 0.2cm; break-inside: avoid; page-break-inside: avoid; }
@@ -534,6 +537,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       whenOptText: 'Το επισυνάπτετε στην αίτηση ή το φέρνετε μαζί σας στο ραντεβού.',
       whenOutro: 'Όσο περισσότερα επισυνάψετε από την αρχή, τόσο πιο γρήγορα προχωρά η αίτησή σας.',
       reqNote: '¹ Στο e-proxeneio τα δικαιολογητικά αυτά έχουν δίπλα τους αστεράκι (*).',
+      fresh: d => (d ? 'Τα δικαιολογητικά ελέγχθηκαν στις ' + d + '. ' : '') + 'Η επίσημη και πάντα ενημερωμένη λίστα εμφανίζεται στο e-proxeneio, όταν συμπληρώνετε την αίτηση. Αν διαφέρει από αυτή τη σελίδα, ισχύει το e-proxeneio.',
       colDoc: 'Δικαιολογητικό',
       colWhen: 'Πότε το υποβάλλετε',
       cost: 'Κόστος',
@@ -584,6 +588,7 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
       whenOptText: 'Sie fügen die Unterlage dem Antrag bei oder bringen sie zum Termin mit.',
       whenOutro: 'Je mehr Unterlagen Sie von Anfang an beifügen, desto schneller wird Ihr Antrag bearbeitet.',
       reqNote: '¹ In e-proxeneio sind diese Unterlagen mit einem Sternchen (*) gekennzeichnet.',
+      fresh: d => (d ? 'Stand der Unterlagen: ' + d + '. ' : '') + 'Maßgeblich ist die aktuelle Liste in e-proxeneio, die beim Ausfüllen des Antrags angezeigt wird. Bei Abweichungen gilt e-proxeneio.',
       colDoc: 'Unterlage',
       colWhen: 'Wann einzureichen',
       cost: 'Gebühren',
@@ -909,6 +914,10 @@ thead th { background: var(--green-light); color: var(--green-dark); font-size: 
     box.appendChild(el('h3', '', t().docs));
     const docs = app.docs || [];
     if (!docs.length) { box.appendChild(el('p', '', t().docsNone)); return box; }
+
+    /* Πότε ελέγχθηκαν τα δικαιολογητικά (ίδια ημερομηνία με το υποσέλιδο). */
+    const fresh = el('p', 'fresh-note', t().fresh(dateText(data().retrieved))); fresh.lang = state.lang;
+    box.appendChild(fresh);
 
     const legend = el('div', 'info-box');
     legend.lang = state.lang;
