@@ -268,7 +268,7 @@
         <li><span class="num">3</span><span data-i18n="step3">Υποβάλετε την αίτησή σας διαδικτυακά μαζί με τα δικαιολογητικά· μετά κλείστε ραντεβού μέσω της αίτησης.</span></li>
       </ol>
       <a class="guide-cta" data-guide-link href="odigos-e-proxeneio.html?lang=el"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M4 19.5A2 2 0 0 1 6 18h13"/><path d="M8 7h7"/><path d="M8 11h5"/></svg><span class="txt"><strong data-i18n="guideCtaTitle">Πώς υποβάλλετε αίτηση στο e-proxeneio</strong><small data-i18n="guideCtaSub">Αναλυτικός οδηγός με εικόνες · αποθήκευση ως PDF</small></span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
-      <p class="help-links"><a data-tips-link href="kathysterisi.html?lang=el" data-i18n="tipsLinkShort">Για να μην καθυστερήσει η αίτησή σας</a><span aria-hidden="true"> · </span><a data-docs-link href="dikaiologitika.html?lang=el" data-i18n="docsLinkShort">Δικαιολογητικά ανά αίτηση</a></p>
+      <p class="help-links"><a data-docs-link href="dikaiologitika.html?lang=el" data-i18n="docsLinkShort">Δικαιολογητικά ανά αίτηση</a></p>
     </div>
 
     <div class="result-card" id="resultCard" aria-live="polite">
@@ -805,6 +805,8 @@ const plzOverrides = {"19273":{"choices":[{"ort":"Amt Neuhaus","bl":"Niedersachs
     $('btnWeb').href = i.web;
 
     const card = $('resultCard');
+    /* «Για να μην καθυστερήσει η αίτησή σας»: μόνο για την περιφέρεια του Βερολίνου (16/12/2026). */
+    card.querySelector('.tips-line').hidden = key !== 'Βερολίνο';
     card.style.borderLeftColor = i.color;
     card.classList.add('visible');
   }

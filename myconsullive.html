@@ -150,6 +150,14 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
   .doc-header .subtitle:hover { opacity: 1; }
   .doc-header .subtitle a:hover { text-decoration-style: solid; }
 }
+/* Ένδειξη της προξενικής αρχής (16/12/2026): όταν η σελίδα ξέρει την αρχή του πολίτη (?c=),
+   λωρίδα κάτω από τις καρτέλες γλώσσας, με «Αλλαγή» προς την αρχική. Μόνο στην οθόνη. */
+.consulate-bar { background: #eef6f8; border-bottom: 1px solid #0e7490; padding: 0 16px; font-size: 0.88rem; line-height: 1.45; color: #0f3f4c; }
+.consulate-bar p { max-width: var(--content-width); margin: 0 auto; padding: 0.45rem 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.consulate-bar svg { flex-shrink: 0; color: #0e7490; }
+.consulate-bar a { color: #0e7490; font-weight: 600; }
+@media (max-width: 600px) { .consulate-bar p { padding-left: 0; padding-right: 0; } }
+@media print { .consulate-bar { display: none !important; } }
 </style>
 </head>
 <body>
@@ -327,12 +335,17 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
     });
   });
 
-  try {
-    const slug = new URLSearchParams(location.search).get('c');
-    if (slug && /^[a-z-]+$/.test(slug)) {
-      document.querySelectorAll('a[data-back]').forEach(a => { a.href += '&c=' + slug; });
-    }
-  } catch (_) { /* χωρίς προξενείο */ }
+  /* Η επιστροφή στο «Για να μην καθυστερήσει» μόνο για την περιφέρεια του Βερολίνου (16/12/2026).
+     Για τις άλλες ή χωρίς γνωστή αρχή, ο σύνδεσμος οδηγεί στην αρχική (με την κάρτα της αρχής, αν είναι γνωστή). */
+  let slug = null;
+  try { slug = new URLSearchParams(location.search).get('c'); } catch (_) { /* χωρίς προξενείο */ }
+  if (!slug || !/^[a-z-]+$/.test(slug)) slug = null;
+  document.querySelectorAll('a[data-back]').forEach(a => {
+    if (slug === 'berlin') { a.href += '&c=' + slug; return; }
+    const de = a.closest('.lang-pane').lang === 'de';
+    a.href = 'index.html?lang=' + (de ? 'de' : 'el') + (slug ? '&c=' + slug : '');
+    a.textContent = de ? '← Startseite' : '← Αρχική σελίδα';
+  });
 
   let initial = new URLSearchParams(location.search).get('lang');
   if (!['el', 'de'].includes(initial)) {
@@ -355,6 +368,44 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
       a.href = 'index.html?lang=' + lang + (c && /^[a-z-]+$/.test(c) ? '&c=' + c : '');
       a.title = lang === 'de' ? 'Startseite' : 'Αρχική σελίδα';
     });
+  }
+  update();
+  new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+</script>
+<!-- Τα στοιχεία των προξενικών αρχών (για την ένδειξη της αρχής): -->
+<script src="data/consulates.js"></script>
+<script>
+/* Ένδειξη της προξενικής αρχής (16/12/2026): όταν ο πολίτης ήρθε με γνωστή αρχή (?c=berlin),
+   λωρίδα κάτω από τις καρτέλες γλώσσας: «Προξενική αρχή: … · Αλλαγή». Χωρίς γνωστή αρχή, τίποτα. */
+(function () {
+  'use strict';
+  let key = null;
+  try {
+    const slug = new URLSearchParams(location.search).get('c');
+    if (slug && typeof consulateFromSlug === 'function') key = consulateFromSlug(slug);
+  } catch (_) { /* χωρίς προξενική αρχή */ }
+  const tabs = document.querySelector('.lang-tabs-wrap');
+  if (!key || !tabs) return;
+  const info = consulateInfo[key];
+  const bar = document.createElement('div');
+  bar.className = 'consulate-bar';
+  const p = document.createElement('p');
+  p.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  const label = document.createElement('span');
+  const change = document.createElement('a');
+  p.appendChild(label);
+  p.appendChild(change);
+  bar.appendChild(p);
+  tabs.after(bar);
+  function update() {
+    const de = document.documentElement.lang === 'de';
+    bar.lang = de ? 'de' : 'el';
+    label.textContent = de ? 'Konsulat: ' : 'Προξενική αρχή: ';
+    label.appendChild(document.createElement('strong')).textContent = de ? info.de.full : info.full;
+    change.textContent = de ? 'Ändern' : 'Αλλαγή';
+    change.href = 'index.html?lang=' + (de ? 'de' : 'el');
+    change.title = de ? 'Konsulat über die Postleitzahl finden' : 'Βρείτε την προξενική σας αρχή με τον ταχυδρομικό κώδικα';
   }
   update();
   new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
